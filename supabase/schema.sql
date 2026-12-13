@@ -234,6 +234,7 @@ agg as (
     (select count(*) from interaction i where i.contact_id = c.contact_id and i.type = 'bono10_purchase') * 10
       - (select count(*) from interaction i where i.contact_id = c.contact_id and i.type = 'checkin' and i.detail = 'bono10')
                                                                                                   as bono_sessions_left,
+    (select count(*) from interaction i where i.contact_id = c.contact_id and i.type = 'bono10_purchase') as bono_purchases,
     (select max(occurred_at) from interaction i where i.contact_id = c.contact_id and i.type = 'membership_month') as last_membership,
     (select count(*) from interaction i where i.contact_id = c.contact_id and i.category in ('coffee','food')) as cafe_purchases,
     (select count(*) from interaction i where i.contact_id = c.contact_id and i.category = 'gear')  as gear_purchases,
@@ -261,6 +262,7 @@ select
   (asof.d - a.first_visit::date)                      as days_since_first_visit,
   round(a.spend_total, 2)                             as spend_total,
   round(a.spend_12m, 2)                               as spend_12m,
+  (a.bono_purchases > 0)                              as bono_buyer,
   greatest(a.bono_sessions_left, 0)                   as bono_sessions_left,
   (a.last_membership is not null and a.last_membership >= asof.d - interval '31 days') as is_member,
   a.cafe_purchases, a.gear_purchases, a.courses_taken, a.paid_interactions,
