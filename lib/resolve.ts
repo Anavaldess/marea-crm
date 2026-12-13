@@ -307,6 +307,9 @@ export async function runResolution(sql: Sql): Promise<ResolutionCounts> {
     await tx`update contact c set lifecycle_stage = p.lifecycle_stage from contact_profile p
              where p.contact_id = c.contact_id and c.lifecycle_stage <> p.lifecycle_stage`;
 
+    // fresh planner statistics after a big load, so the derived view stays fast
+    await tx`analyze contact, contact_identifier, contact_source_link, interaction, consent_event`;
+
     const counts: ResolutionCounts = {
       run_id, rows_in: recs.length,
       pass1_email: { rows: p1rows, contacts_created: p1created },

@@ -215,43 +215,62 @@ create view contact_profile with (security_invoker = true) as
 with asof as (
   select (value)::date as d from crm_settings where key = 'as_of_date'
 ),
-lessons as (
-  select contact_id, occurred_at
+-- one pass over interaction, grouped per contact (no per-contact subqueries: fast on a small database server)
+i as (
+  select contact_id,
+    min(occurred_at) filter (where type in ('lesson','single_lesson'))                         as first_lesson,
+    max(occurred_at) filter (where type in ('lesson','single_lesson'))                         as last_lesson,
+    count(*)         filter (where type in ('lesson','single_lesson'))                         as lessons_total,
+    count(*)         filter (where type in ('lesson','single_lesson') and occurred_at >= (select d from asof) - interval '90 days') as lessons_90d,
+    max(occurred_at)                                                                           as last_interaction,
+    min(occurred_at) filter (where type not in ('account_created','trial_request'))            as first_purchase,
+    max(occurred_at) filter (where type not in ('account_created','trial_request'))            as last_purchase,
+    coalesce(sum(amount_eur), 0)                                                               as spend_total,
+    coalesce(sum(amount_eur) filter (where occurred_at >= (select d from asof) - interval '365 days'), 0) as spend_12m,
+    count(*) filter (where type = 'bono10_purchase') * 10
+      - count(*) filter (where type = 'lesson' and detail = 'bono10')                          as bono_sessions_left,
+    count(*) filter (where type = 'bono10_purchase')                                           as bono_purchases,
+    max(occurred_at) filter (where type = 'surf_club_month')                                   as last_membership,
+    count(*) filter (where category in ('drinks','food'))                                      as bar_purchases,
+    count(*) filter (where category = 'gear')                                                  as gear_purchases,
+    count(*) filter (where category = 'course')                                                as courses_taken,
+    count(*) filter (where amount_eur > 0)                                                     as paid_interactions
   from interaction
-  where type in ('lesson','single_lesson')
+  group by contact_id
+),
+dow as (   -- most frequent weekday of their lessons (ties: earliest day)
+  select distinct on (contact_id) contact_id, isodow as preferred_isodow
+  from (select contact_id, extract(isodow from occurred_at at time zone 'Europe/Madrid')::int as isodow, count(*) n
+        from interaction where type in ('lesson','single_lesson') group by 1, 2) x
+  order by contact_id, n desc, isodow
+),
+tod as (   -- most frequent time of day of their lessons
+  select distinct on (contact_id) contact_id, band as preferred_time
+  from (select contact_id,
+               case when extract(hour from occurred_at at time zone 'Europe/Madrid') < 12 then 'morning'
+                    when extract(hour from occurred_at at time zone 'Europe/Madrid') < 17 then 'midday' else 'evening' end as band,
+               count(*) n
+        from interaction where type in ('lesson','single_lesson') group by 1, 2) x
+  order by contact_id, n desc, band
+),
+acq as (   -- the system that first told us about them
+  select distinct on (contact_id) contact_id, source_name as acquired_via
+  from contact_source_link order by contact_id, link_id
 ),
 agg as (
   select c.contact_id,
-    (select min(occurred_at) from lessons v where v.contact_id = c.contact_id)                     as first_lesson,
-    (select max(occurred_at) from lessons v where v.contact_id = c.contact_id)                     as last_lesson,
-    (select count(*) from lessons v where v.contact_id = c.contact_id)                             as lessons_total,
-    (select count(*) from lessons v, asof where v.contact_id = c.contact_id
-        and v.occurred_at >= asof.d - interval '90 days')                                        as lessons_90d,
-    (select max(occurred_at) from interaction i where i.contact_id = c.contact_id)                as last_interaction,
-    (select min(occurred_at) from interaction i where i.contact_id = c.contact_id
-        and i.type not in ('account_created','trial_request'))                                     as first_purchase,
-    (select max(occurred_at) from interaction i where i.contact_id = c.contact_id
-        and i.type not in ('account_created','trial_request'))                                     as last_purchase,
-    (select coalesce(sum(amount_eur),0) from interaction i where i.contact_id = c.contact_id)     as spend_total,
-    (select coalesce(sum(amount_eur),0) from interaction i, asof where i.contact_id = c.contact_id
-        and i.occurred_at >= asof.d - interval '365 days')                                       as spend_12m,
-    (select count(*) from interaction i where i.contact_id = c.contact_id and i.type = 'bono10_purchase') * 10
-      - (select count(*) from interaction i where i.contact_id = c.contact_id and i.type = 'lesson' and i.detail = 'bono10')
-                                                                                                  as bono_sessions_left,
-    (select count(*) from interaction i where i.contact_id = c.contact_id and i.type = 'bono10_purchase') as bono_purchases,
-    (select max(occurred_at) from interaction i where i.contact_id = c.contact_id and i.type = 'surf_club_month') as last_membership,
-    (select count(*) from interaction i where i.contact_id = c.contact_id and i.category in ('drinks','food')) as bar_purchases,
-    (select count(*) from interaction i where i.contact_id = c.contact_id and i.category = 'gear')  as gear_purchases,
-    (select count(*) from interaction i where i.contact_id = c.contact_id and i.category = 'course') as courses_taken,
-    (select count(*) from interaction i where i.contact_id = c.contact_id and i.amount_eur > 0)    as paid_interactions,
-    (select extract(isodow from occurred_at at time zone 'Europe/Madrid')::int from lessons v where v.contact_id = c.contact_id
-       group by 1 order by count(*) desc, 1 limit 1)                                               as preferred_isodow,
-    (select case when extract(hour from occurred_at at time zone 'Europe/Madrid') < 12 then 'morning'
-                 when extract(hour from occurred_at at time zone 'Europe/Madrid') < 17 then 'midday' else 'evening' end
-       from lessons v where v.contact_id = c.contact_id group by 1 order by count(*) desc, 1 limit 1) as preferred_time,
-    (select source_name from contact_source_link l where l.contact_id = c.contact_id
-       order by l.link_id limit 1)                                                                 as acquired_via
+    i.first_lesson, i.last_lesson, coalesce(i.lessons_total, 0) as lessons_total, coalesce(i.lessons_90d, 0) as lessons_90d,
+    i.last_interaction, i.first_purchase, i.last_purchase,
+    coalesce(i.spend_total, 0) as spend_total, coalesce(i.spend_12m, 0) as spend_12m,
+    coalesce(i.bono_sessions_left, 0) as bono_sessions_left, coalesce(i.bono_purchases, 0) as bono_purchases, i.last_membership,
+    coalesce(i.bar_purchases, 0) as bar_purchases, coalesce(i.gear_purchases, 0) as gear_purchases,
+    coalesce(i.courses_taken, 0) as courses_taken, coalesce(i.paid_interactions, 0) as paid_interactions,
+    dow.preferred_isodow, tod.preferred_time, acq.acquired_via
   from contact c
+  left join i   on i.contact_id = c.contact_id
+  left join dow on dow.contact_id = c.contact_id
+  left join tod on tod.contact_id = c.contact_id
+  left join acq on acq.contact_id = c.contact_id
   where c.merged_into is null
 ),
 consent as (
