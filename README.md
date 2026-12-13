@@ -1,6 +1,6 @@
 # Marea CRM · one record per surfer
 
-**Live:** `https://<your-project>.vercel.app` · **Business:** Marea Surf School, a (fictional) surf school on Somo beach, Cantabria · **All data is invented.**
+**Live:** https://marea-crm.vercel.app · **Business:** Marea Surf School, a (fictional) surf school on Somo beach, Cantabria · **All data is invented.**
 
 ## The business and its problem
 
