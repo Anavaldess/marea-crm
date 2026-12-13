@@ -7,11 +7,12 @@ export const dynamic = "force-dynamic";
 
 export default async function Home() {
   const sql = db();
-  const [p, q, [asof], stages] = await Promise.all([
+  const [p, q, [asof], stages, [cafe]] = await Promise.all([
     passCounts(sql),
     qualityNumbers(sql),
     sql`select value from crm_settings where key = 'as_of_date'`,
     sql`select lifecycle_stage, count(*)::int as n from contact_profile group by 1 order by array_position(array['prospect','new','regular','lapsed'], lifecycle_stage)`,
+    sql`select count(*) filter (where cafe_purchases > 0 and visits_total = 0)::int as never, count(*) filter (where cafe_purchases > 0)::int as all from contact_profile`,
   ]);
   const dup = q.find((x) => x.key === "duplicates")!;
   const consent = q.find((x) => x.key === "consent")!;
@@ -29,7 +30,7 @@ export default async function Home() {
           and, sometimes, a phone; the website knows who booked an intro course, a free trial class or a kid&apos;s birthday party.
           None of them share an identifier, so the gym believes it has <b>{fmtInt(dup.denominator)}</b> customers when it has{" "}
           <b>{fmtInt(p.live)}</b> people. Today it cannot remind a climber that their bono is about to run out, cannot tell whether
-          the intro course turns beginners into regulars, cannot see that half of the café regulars have never climbed, and cannot say
+          the intro course turns beginners into regulars, cannot see that {fmtInt(cafe.never)} of the {fmtInt(cafe.all)} people who buy coffee or food at the café have never climbed, and cannot say
           which of those people it is legally allowed to email: the app&apos;s opt-out and the course form&apos;s newsletter box
           live in different places. Without one record per person, every campaign is a guess and every count is inflated.
         </p>
