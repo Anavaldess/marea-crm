@@ -234,10 +234,10 @@ agg as (
     (select count(*) from interaction i where i.contact_id = c.contact_id and i.category = 'gear')  as gear_purchases,
     (select count(*) from interaction i where i.contact_id = c.contact_id and i.category = 'course') as courses_taken,
     (select count(*) from interaction i where i.contact_id = c.contact_id and i.amount_eur > 0)    as paid_interactions,
-    (select extract(isodow from occurred_at)::int from visits v where v.contact_id = c.contact_id
+    (select extract(isodow from occurred_at at time zone 'Europe/Madrid')::int from visits v where v.contact_id = c.contact_id
        group by 1 order by count(*) desc, 1 limit 1)                                               as preferred_isodow,
-    (select case when extract(hour from occurred_at) < 12 then 'morning'
-                 when extract(hour from occurred_at) < 17 then 'midday' else 'evening' end
+    (select case when extract(hour from occurred_at at time zone 'Europe/Madrid') < 12 then 'morning'
+                 when extract(hour from occurred_at at time zone 'Europe/Madrid') < 17 then 'midday' else 'evening' end
        from visits v where v.contact_id = c.contact_id group by 1 order by count(*) desc, 1 limit 1) as preferred_time,
     (select source_name from contact_source_link l where l.contact_id = c.contact_id
        order by l.link_id limit 1)                                                                 as acquired_via

@@ -6,7 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "vitest run",
+    "generate": "tsx scripts/generate-data.ts",
+    "load": "tsx --env-file-if-exists=.env.local scripts/load.ts",
+    "resolve": "tsx --env-file-if-exists=.env.local scripts/resolve.ts",
+    "check:truth": "tsx --env-file-if-exists=.env.local scripts/check-truth.ts"
   },
   "dependencies": {
     "next": "16.5.1",
