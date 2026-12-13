@@ -1,4 +1,4 @@
-import { db } from "@/lib/db";
+import { db, inOrder } from "@/lib/db";
 import { loadSources } from "@/lib/load";
 import { runResolution } from "@/lib/resolve";
 import { Card, H1, Sql, Table, fmtDateTime } from "@/components/ui";
@@ -30,7 +30,7 @@ async function run(formData: FormData) {
 export default async function Admin({ searchParams }: PageProps<"/admin">) {
   const { msg } = await searchParams;
   const sql = db();
-  const [src, runs] = await Promise.all([
+  const [src, runs] = await inOrder([
     sql`select 'app' as source, count(*)::int as n from source_app union all select 'shop', count(*)::int from source_shop union all select 'courses', count(*)::int from source_courses`,
     sql`select * from resolution_run order by run_id desc limit 10`,
   ]);

@@ -9,7 +9,8 @@ export const dynamic = "force-dynamic";
 export default async function Segments() {
   const sql = db();
   const segs = await sql`select * from segment order by segment_id`;
-  const counts = await Promise.all(segs.map((s) => countSegment(sql, s.definition as SegmentDef)));
+  const counts: Awaited<ReturnType<typeof countSegment>>[] = [];
+  for (const s of segs) counts.push(await countSegment(sql, s.definition as SegmentDef));
   return (
     <div className="space-y-4">
       <H1 sub="A segment is a rule, not a list. Saving one stores its criteria as JSON; opening it re-runs the rule, so the count is always today's. Non-consented contacts are filtered out at the bottom of every query: there is no box to include them.">

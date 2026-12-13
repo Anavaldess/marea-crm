@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { db } from "@/lib/db";
+import { db, inOrder } from "@/lib/db";
 import { passCounts, qualityNumbers } from "@/lib/quality";
 import { Card, H1, Stat, fmtInt, fmtPct } from "@/components/ui";
 
@@ -7,9 +7,9 @@ export const dynamic = "force-dynamic";
 
 export default async function Home() {
   const sql = db();
-  const [p, q, [asof], stages, [shop]] = await Promise.all([
-    passCounts(sql),
-    qualityNumbers(sql),
+  const p = await passCounts(sql);
+  const q = await qualityNumbers(sql);
+  const [[asof], stages, [shop]] = await inOrder([
     sql`select value from crm_settings where key = 'as_of_date'`,
     sql`select lifecycle_stage, count(*)::int as n from contact_profile group by 1 order by array_position(array['prospect','new','regular','lapsed'], lifecycle_stage)`,
     sql`select count(*) filter (where bar_purchases > 0 and lessons_total = 0)::int as never, count(*) filter (where bar_purchases > 0)::int as all from contact_profile`,

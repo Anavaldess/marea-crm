@@ -22,3 +22,14 @@ export function db() {
   return globalThis.__sql;
 }
 export type Sql = ReturnType<typeof db>;
+
+/**
+ * Like Promise.all, but runs the queries one after another. postgres.js queries only start when
+ * awaited, so this keeps a single query in flight per page. Supabase's transaction pooler does not
+ * cope well with many pipelined queries on one connection.
+ */
+export async function inOrder<T extends readonly unknown[]>(items: readonly [...T]): Promise<{ -readonly [K in keyof T]: Awaited<T[K]> }> {
+  const out: unknown[] = [];
+  for (const x of items) out.push(await x);
+  return out as { -readonly [K in keyof T]: Awaited<T[K]> };
+}

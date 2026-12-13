@@ -1,4 +1,4 @@
-import { db } from "@/lib/db";
+import { db, inOrder } from "@/lib/db";
 import { qualityNumbers } from "@/lib/quality";
 import { Card, H1, Sql, fmtInt, fmtPct } from "@/components/ui";
 
@@ -6,8 +6,8 @@ export const dynamic = "force-dynamic";
 
 export default async function Quality() {
   const sql = db();
-  const [nums, nulls] = await Promise.all([
-    qualityNumbers(sql),
+  const nums = await qualityNumbers(sql);
+  const [nulls] = await inOrder([
     sql`select counts->'nulls' as nulls, counts->'exact_duplicate_rows' as dups from resolution_run where rows_in > 0 order by run_id`,
   ]);
   const agg: Record<string, number> = {};

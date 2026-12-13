@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { db } from "@/lib/db";
+import { db, inOrder } from "@/lib/db";
 import { passCounts } from "@/lib/quality";
 import { Card, H1, Table, fmtInt } from "@/components/ui";
 
@@ -7,8 +7,8 @@ export const dynamic = "force-dynamic";
 
 export default async function Identity() {
   const sql = db();
-  const [p, merges, reviews] = await Promise.all([
-    passCounts(sql),
+  const p = await passCounts(sql);
+  const [merges, reviews] = await inOrder([
     sql`select m.*, s.first_name s_first, s.last_name s_last, s.email_norm s_email, l.first_name l_first, l.last_name l_last, l.email_norm l_email,
                s.birth_date s_birth, l.birth_date l_birth
         from contact_merge m join contact s on s.contact_id = m.survivor_id join contact l on l.contact_id = m.loser_id order by m.merge_id`,

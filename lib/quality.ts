@@ -71,13 +71,13 @@ from contact_profile`,
 ] as const;
 
 export async function qualityNumbers(sql: Sql) {
-  return Promise.all(
-    QUALITY.map(async (q) => {
-      const [r] = await sql.unsafe(q.sql);
-      const figure = Number(r.figure), denominator = Number(r.denominator);
-      return { ...q, figure, denominator, pct: denominator ? (100 * figure) / denominator : 0 };
-    }),
-  );
+  const out = [];
+  for (const q of QUALITY) {
+    const [r] = await sql.unsafe(q.sql);
+    const figure = Number(r.figure), denominator = Number(r.denominator);
+    out.push({ ...q, figure, denominator, pct: denominator ? (100 * figure) / denominator : 0 });
+  }
+  return out;
 }
 
 /** Per-pass counts, computed from the link table itself (so they are always reproducible). */

@@ -15,7 +15,8 @@ export default async function SegmentPage({ params }: PageProps<"/segments/[id]"
   const [s] = await sql`select * from segment where segment_id = ${id}`;
   if (!s) notFound();
   const def = s.definition as SegmentDef;
-  const [c, rows] = await Promise.all([countSegment(sql, def), previewSegment(sql, def, 25)]);
+  const c = await countSegment(sql, def);
+  const rows = await previewSegment(sql, def, 25);
 
   return (
     <div className="space-y-4">

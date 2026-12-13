@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { db } from "@/lib/db";
+import { db, inOrder } from "@/lib/db";
 import { normEmail, normPhone, normName } from "@/lib/normalize";
 import { Consent, H1, Stage, Table, fmtDate, fmtEur, fmtInt } from "@/components/ui";
 
@@ -28,7 +28,7 @@ export default async function Contacts({ searchParams }: PageProps<"/contacts">)
   if (stage) filters.push(sql`p.lifecycle_stage = ${stage}`);
   const where = filters.reduce((a, b) => sql`${a} and ${b}`);
 
-  const [[{ total }], rows] = await Promise.all([
+  const [[{ total }], rows] = await inOrder([
     sql`select count(*)::int as total from contact_profile p where ${where}`,
     sql`select p.*, (select count(*) from contact_source_link l where l.contact_id = p.contact_id)::int as source_rows,
                (select array_agg(distinct source_name) from contact_source_link l where l.contact_id = p.contact_id) as sources

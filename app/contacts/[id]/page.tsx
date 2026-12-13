@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { db } from "@/lib/db";
+import { db, inOrder } from "@/lib/db";
 import { DAYS } from "@/lib/segments";
 import { Card, Consent, H1, Stage, Table, fmtDate, fmtDateTime, fmtEur, fmtInt } from "@/components/ui";
 
@@ -40,7 +40,7 @@ export default async function ContactPage({ params }: PageProps<"/contacts/[id]"
     );
   }
 
-  const [[p], identifiers, links, timeline, consents, merges, reviews] = await Promise.all([
+  const [[p], identifiers, links, timeline, consents, merges, reviews] = await inOrder([
     sql`select * from contact_profile where contact_id = ${id}`,
     sql`select * from contact_identifier where contact_id = ${id} order by kind, first_seen`,
     sql`select l.*, coalesce(a.app_event_id, f.ticket_id, s.signup_id) as native_id,
