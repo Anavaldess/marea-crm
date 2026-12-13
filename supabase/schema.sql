@@ -203,6 +203,10 @@ create table segment (
   updated_at  timestamptz not null default now()
 );
 
+-- Accent-insensitive search helper (avoids depending on the unaccent extension)
+create or replace function unaccent_simple(t text) returns text language sql immutable as
+$$ select translate(t, 'áéíóúàèìòùÁÉÍÓÚÀÈÌÒÙñÑüÜçÇ', 'aeiouaeiouAEIOUAEIOUnNuUcC') $$;
+
 -- ---------------------------------------------------------------------------
 -- DERIVED ATTRIBUTES. Computed from interactions and consent, never typed in.
 -- Only live contacts (merged_into is null).
@@ -312,3 +316,20 @@ alter table interaction         enable row level security;
 alter table consent_event       enable row level security;
 alter table resolution_run      enable row level security;
 alter table segment             enable row level security;
+
+-- ---------------------------------------------------------------------------
+-- Saved segments (definitions only). Opening one re-runs it.
+-- ---------------------------------------------------------------------------
+insert into segment (name, purpose, definition) values
+ ('Bono almost used up',
+  'Replenishment: a 10-session bono with 2 or fewer sessions left and recent activity. Remind them to renew before the last session, the easiest revenue in the CRM.',
+  '{"channel":"email","bonoSessionsLeftMax":2,"lastPurchaseWithinDays":30}'),
+ ('First visit, no second',
+  'Onboarding (journey trigger): climbed exactly once, 14-60 days ago. The second visit is where the relationship starts. 10% control group.',
+  '{"channel":"email","climbingVisitsMax":1,"firstVisitOlderThanDays":14,"firstVisitWithinDays":60,"controlGroupPct":10}'),
+ ('Top 10% by value',
+  'No discount: early access to the new problems after each reset. Costs nothing and protects margin.',
+  '{"channel":"email","topDecileOnly":true}'),
+ ('Lapsed 3-9 months',
+  'Reactivation: consented, no purchase for 90-270 days. One message, then suppress whoever ignores it.',
+  '{"channel":"email","lastPurchaseOlderThanDays":90,"lastPurchaseWithinDays":270}');

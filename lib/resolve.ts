@@ -18,6 +18,7 @@
  * unique key, so running it twice creates nothing the second time.
  */
 import type { Sql } from "./db";
+import type { TransactionSql } from "postgres";
 import { normEmail, normPhone, normCard, normDate, normAmount, normBool, displayName, nameKey } from "./normalize";
 
 type Src = "app" | "cafe" | "courses";
@@ -314,7 +315,7 @@ export async function runResolution(sql: Sql): Promise<ResolutionCounts> {
  * so anything that still references the old id resolves. Links keep original_contact_id, so the
  * merge can be undone. Returns how many source rows moved.
  */
-export async function mergeContacts(tx: Sql, survivor: number, loser: number, pass: number, reason: string, shared: string | null, runId: number | null) {
+export async function mergeContacts(tx: Sql | TransactionSql, survivor: number, loser: number, pass: number, reason: string, shared: string | null, runId: number | null) {
   await tx`update contact set merged_into = ${survivor} where contact_id = ${loser}`;
   // anything that pointed at the loser before (earlier merges) now points at the survivor
   await tx`update contact set merged_into = ${survivor} where merged_into = ${loser}`;

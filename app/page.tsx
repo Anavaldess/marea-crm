@@ -1,69 +1,81 @@
-import Image from "next/image";
+import Link from "next/link";
+import { db } from "@/lib/db";
+import { passCounts, qualityNumbers } from "@/lib/quality";
+import { Card, H1, Stat, fmtInt, fmtPct } from "@/components/ui";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const sql = db();
+  const [p, q, [asof], stages] = await Promise.all([
+    passCounts(sql),
+    qualityNumbers(sql),
+    sql`select value from crm_settings where key = 'as_of_date'`,
+    sql`select lifecycle_stage, count(*)::int as n from contact_profile group by 1 order by array_position(array['prospect','new','regular','lapsed'], lifecycle_stage)`,
+  ]);
+  const dup = q.find((x) => x.key === "duplicates")!;
+  const consent = q.find((x) => x.key === "consent")!;
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="space-y-6">
+      <H1 sub="A small CRM for a (fictional) bouldering gym in Madrid: one record per climber, built from three systems that each think they know who the customer is.">
+        Bloque Boulder Club
+      </H1>
+
+      <Card title="Why Bloque needs a single source of truth">
+        <p className="leading-relaxed text-stone-700 max-w-4xl">
+          Bloque&apos;s customers come back every week, but each visit leaves a trace in a different system. The climbing app knows
+          who scans in, who buys a 10-session bono and who pays the monthly fee; the café and gear till knows a loyalty-card number
+          and, sometimes, a phone; the website knows who booked an intro course, a free trial class or a kid&apos;s birthday party.
+          None of them share an identifier, so the gym believes it has <b>{fmtInt(dup.denominator)}</b> customers when it has{" "}
+          <b>{fmtInt(p.live)}</b> people. Today it cannot remind a climber that their bono is about to run out, cannot tell whether
+          the intro course turns beginners into regulars, cannot see that half of the café regulars have never climbed, and cannot say
+          which of those people it is legally allowed to email: the app&apos;s opt-out and the course form&apos;s newsletter box
+          live in different places. Without one record per person, every campaign is a guess and every count is inflated.
+        </p>
+      </Card>
+
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <Stat label="Source rows" value={fmtInt(p.rows_total)} sub="app events, café tickets, web forms" />
+        <Stat label="People (live contacts)" value={fmtInt(p.live)} sub={`${fmtInt(p.dead)} ids merged into others`} />
+        <Stat label="Duplicate records removed" value={fmtInt(dup.figure)} sub={`${fmtPct(dup.pct)} of ${fmtInt(dup.denominator)} records`} />
+        <Stat label="Can be contacted" value={fmtInt(consent.figure)} sub={`${fmtPct(consent.pct)} have consent`} />
+      </div>
+
+      <Card title="Identity resolution in one sentence">
+        <p className="text-stone-700">
+          Of <b>{fmtInt(p.rows_total)}</b> source rows, <b>{fmtInt(p.p1_rows)}</b> resolved on email,{" "}
+          <b>{fmtInt(p.p2_rows)}</b> on phone or loyalty card ({fmtInt(p.p2_phone)} phone, {fmtInt(p.p2_card)} card),{" "}
+          <b>{fmtInt(p.p3_merges)}</b> contacts were merged because they shared a phone with different emails (flagged, {fmtInt(p.p3_rows)} rows),{" "}
+          <b>{fmtInt(p.p4_pending)}</b> pairs wait in the review queue, and <b>{fmtInt(p.p5_rows)}</b> rows matched nothing and became their own contact.{" "}
+          <Link className="text-orange-700 underline" href="/identity">See the rule →</Link>
+        </p>
+      </Card>
+
+      <div className="grid md:grid-cols-2 gap-3">
+        <Card title="Lifecycle (derived, never typed)">
+          <ul className="space-y-1 text-sm">
+            {stages.map((s) => (
+              <li key={s.lifecycle_stage} className="flex justify-between">
+                <span className="capitalize">{s.lifecycle_stage}</span>
+                <span className="tabular-nums">{fmtInt(s.n)} <span className="text-stone-500">({fmtPct((100 * s.n) / p.live)})</span></span>
+              </li>
+            ))}
+          </ul>
+          <p className="text-xs text-stone-500 mt-3">
+            Prospect: known but never paid. New: first purchase in the last 60 days. Regular: paid in the last 90 days. Lapsed: nothing for 90+ days.
+            Measured against the snapshot date {asof.value}.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+        </Card>
+        <Card title="Where to look">
+          <ul className="text-sm space-y-2">
+            <li><Link className="text-orange-700 underline" href="/contacts">Contacts</Link>: search anyone; open one to see all three sources on one timeline.</li>
+            <li><Link className="text-orange-700 underline" href="/segments">Segments</Link>: audiences as rules with a live count, saved as definitions, exported as minimal CSV.</li>
+            <li><Link className="text-orange-700 underline" href="/quality">Data quality</Link>: six numbers, each with its denominator and its SQL.</li>
+            <li><Link className="text-orange-700 underline" href="/identity">Identity rule</Link>: the five passes, the flagged merges and the review queue.</li>
+          </ul>
+        </Card>
+      </div>
     </div>
   );
 }

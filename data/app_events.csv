@@ -556,6 +556,7 @@ E517813,U10638,Javier Muñoz Molina,javier_munoz@outlook.com,+34 741 959 705,200
 E515486,U10504,Rodrigo Lozano Castro,rodrigolozano@gmail.com,+34 795 311 899,1983-10-21,checkin,bono10,2025-06-17 22:45,0.00,true
 E502776,U10072,Nerea Ortega Romero,nortega@outlook.com,+34 691 704 003,1997-01-13,checkin,membership,2025-06-18 08:30,0.00,true
 E517194,U10599,Leire Castro Ortega,leirecastro74@gmail.com,+34 689 012 739,1989-08-10,checkin,bono10,2025-06-18 09:20,0.00,true
+E516715,U10561,David Cortés Ruiz,david.ruiz93@icloud.com,+34 718 362 579,1985-02-28,account_created,,2025-06-18 19:20,0.00,false
 E524377,U11722,Andrés Márquez Ortiz,amarquez@outlook.com,+34 670 158 798,1991-08-19,account_created,,2025-06-18 19:40,0.00,true
 E520959,U10801,Sergio Pérez Medina,sergio.perez@icloud.com,+34 630 676 207,2002-05-06,checkin,bono10,2025-06-18 20:10,0.00,true
 E515198,U10498,Javier Pérez Hernández,javier_perez@gmail.com,+34 694 765 388,1979-12-14,checkin,bono10,2025-06-18 21:45,0.00,true
@@ -612,7 +613,7 @@ E524068,U11551,Daniel Peña Delgado,daniel.pena@gmail.com ,+34 676 740 743,1982-
 E524071,U11551,Daniel Peña Delgado,daniel.pena@gmail.com ,+34 676 740 743,1982-08-28,day_pass,Entrada de día,2025-06-27 21:50,13.00,true
 E522328,U10876,Álvaro Vidal Cruz,alvaro_vidal@outlook.com,+34 668 456 623,1998-03-19,day_pass,Entrada de día,2025-06-28 13:10,13.00,false
 E522321,U10876,Álvaro Vidal Cruz,alvaro_vidal@outlook.com,+34 668 456 623,1998-03-19,account_created,,2025-06-28 13:40,0.00,false
-E516763,U10553,David Cortés Ruiz,davidcortes@gmail.com,+34 718 362 579,1985-02-28,checkin,bono10,2025-06-28 18:30,0.00,false
+E516763,U10561,David Cortés Ruiz,david.ruiz93@icloud.com,+34 718 362 579,1985-02-28,checkin,bono10,2025-06-28 18:30,0.00,false
 E521137,U10811,Marcos Castro Iglesias,mcastro@gmail.com,+34 719 546 240,2005-04-11,account_created,,2025-06-28 19:15,0.00,true
 E500144,U10006,Paula Sanz Cano,paulasanz@gmail.com,+34 667 849 276,2008-06-22,checkin,membership,2025-06-28 19:20,0.00,true
 E521140,U10811,Marcos Castro Iglesias,mcastro@gmail.com,+34 719 546 240,2005-04-11,bono10_purchase,Bono 10 sesiones,2025-06-28 20:10,110.00,true
@@ -694,7 +695,6 @@ E517817,U10638,Javier Muñoz Molina,javier_munoz@outlook.com,+34 741 959 705,200
 E516810,U10568,Íñigo Marín Núñez,inigo.marin95@outlook.com,+34 711 104 617,1994-05-07,checkin,bono10,2025-07-11 13:30,0.00,true
 E518146,U10667,Natalia Torres Flores,natalia.torres72@icloud.com,+34 679 364 496,1981-08-07,checkin,bono10,2025-07-11 22:10,0.00,false
 E503051,U10081,Nicolás Núñez Lozano,Nicolasnunez38@yahoo.es,+34 664 299 382,1980-05-28,checkin,membership,2025-07-12 10:10,0.00,true
-E516715,U10561,David Cortés Ruiz,david.ruiz93@icloud.com,+34 718 362 579,1985-02-28,account_created,,2025-07-12 19:20,0.00,false
 E516770,U10561,David Cortés Ruiz,david.ruiz93@icloud.com,+34 718 362 579,1985-02-28,checkin,bono10,2025-07-12 19:45,0.00,false
 E505708,U10154,Rocío Marín Méndez,rociomarin10@gmail.com,+34 624 797 057,1988-12-03,checkin,membership,2025-07-12 20:40,0.00,false
 E500953,U10019,Marcos Romero Álvarez,marcos.romero@hotmail.com,+34 629 493 227,2006-07-13,checkin,membership,2025-07-12 20:45,0.00,true
@@ -1163,6 +1163,7 @@ E518177,U10667,Natalia Torres Flores,natalia.torres72@icloud.com,+34 679 364 496
 E515536,U10504,Rodrigo Lozano Castro,rodrigolozano@gmail.com,+34 795 311 899,1983-10-21,checkin,bono10,2025-09-20 21:45,0.00,true
 E504122,U10104,Cristina González Guerrero,cristinagonzalez13@outlook.com,+34 783 551 625,1990-11-05,checkin,membership,2025-09-21 12:15,0.00,false
 E519705,U10725,Lucas Alonso Ramírez,lucas.alonso88@hotmail.com,+34 643 537 439,1982-11-17,checkin,bono10,2025-09-21 19:00,0.00,true
+E522345,U10889,María Delgado Guerrero,maria.guerrero95@yahoo.es,+34 657 846 964,1991-01-15,account_created,,2025-09-21 20:05,0.00,false
 E523054,U11156,Laura Castro Domínguez,lauracastro@gmail.com,+34 767 727 583,1985-12-01,day_pass,Entrada de día,2025-09-21 20:40,13.00,true
 E514818,U10483,Nerea Sanz Romero,nerea_sanz@gmail.com,+34 711 696 648,1991-03-02,bono10_purchase,Bono 10 sesiones,2025-09-21 20:55,110.00,true
 E514825,U10483,Nerea Sanz Romero,nerea_sanz@gmail.com,+34 711 696 648,1991-03-02,checkin,bono10,2025-09-21 21:00,0.00,true
@@ -1231,6 +1232,7 @@ E506150,U10175,Laura León Rubio,lauraleon56@hotmail.com,+34 734 635 469,1999-02
 E506152,U10175,Laura León Rubio,lauraleon56@hotmail.com,+34 734 635 469,1999-02-14,checkin,membership,2025-10-01 10:00,0.00,true
 E522304,U10867,Andrea Iglesias Gallego,aiglesias@icloud.com,+34 743 036 424,2000-07-12,day_pass,Entrada de día,2025-10-01 14:05,13.00,false
 E522299,U10867,Andrea Iglesias Gallego,aiglesias@icloud.com,+34 743 036 424,2000-07-12,account_created,,2025-10-01 15:15,0.00,false
+E523827,U11471,Laura Guerrero López,lauralopez96@outlook.com,+34 633 851 498,1977-02-27,account_created,,2025-10-01 19:45,0.00,true
 E513436,U10431,Noelia Ortega Marín,noelia_ortega@icloud.com,+34 788 215 102,1976-07-22,checkin,bono10,2025-10-01 19:50,0.00,true
 E505746,U10154,Rocío Marín Méndez,rociomarin10@gmail.com,+34 624 797 057,1988-12-03,membership_month,Cuota mensual,2025-10-01 21:02,55.00,false
 E505748,U10154,Rocío Marín Méndez,rociomarin10@gmail.com,+34 624 797 057,1988-12-03,checkin,membership,2025-10-01 21:05,0.00,false
@@ -1313,7 +1315,7 @@ E500226,U10006,Paula Sanz Cano,paulasanz@gmail.com,+34 667 849 276,2008-06-22,ch
 E507557,U10216,Andrea Vázquez Moreno,andrea.vazquez@gmail.com,+34 655 395 195,2003-01-24,membership_month,Cuota mensual,2025-10-11 18:42,55.00,true
 E507563,U10216,Andrea Vázquez Moreno,andrea.vazquez@gmail.com,+34 655 395 195,2003-01-24,checkin,membership,2025-10-11 18:45,0.00,true
 E505446,U10147,Pablo Lozano Prieto,pablolozano@icloud.com,+34 663 290 915,1977-07-05,checkin,membership,2025-10-11 19:50,0.00,true
-E522357,U10885,María Delgado Guerrero,maria.delgado73@gmail.com,+34 657 846 964,1991-01-15,day_pass,Entrada de día,2025-10-11 20:05,13.00,false
+E522357,U10889,María Delgado Guerrero,maria.guerrero95@yahoo.es,+34 657 846 964,1991-01-15,day_pass,Entrada de día,2025-10-11 20:05,13.00,false
 E508829,U10231,Víctor Domínguez Márquez,victor.dominguez90@gmail.com,+34 755 111 149,1977-07-16,checkin,membership,2025-10-12 15:30,0.00,true
 E514830,U10483,Nerea Sanz Romero,nerea_sanz@gmail.com,+34 711 696 648,1991-03-02,checkin,bono10,2025-10-12 21:20,0.00,true
 E512907,U10397,Silvia Pérez Muñoz,silviaperez93@yahoo.es,+34 689 837 112,1993-12-13,checkin,bono10,2025-10-12 21:30,0.00,true
@@ -1624,7 +1626,6 @@ E516373,U10545,Alba Castillo Vidal,alba_castillo@gmail.com,+34 677 691 014,1975-
 E506331,U10181,Patricia Prieto Morales,patriciaprieto@icloud.com,+34 696 408 384,1987-10-27,checkin,membership,2025-11-18 10:15,0.00,true
 E516847,U10568,Íñigo Marín Núñez,inigo.marin95@outlook.com,+34 711 104 617,1994-05-07,checkin,bono10,2025-11-18 11:45,0.00,true
 E510162,U10286,Andrea Fernández Marín,andrea_fernandez@gmail.com,+34 697 357 307,1994-08-17,checkin,membership,2025-11-18 19:10,0.00,false
-E522345,U10889,María Delgado Guerrero,maria.guerrero95@yahoo.es,+34 657 846 964,1991-01-15,account_created,,2025-11-18 20:05,0.00,false
 E518207,U10667,Natalia Torres Flores,natalia.torres72@icloud.com,+34 679 364 496,1981-08-07,checkin,bono10,2025-11-18 22:45,0.00,false
 E522541,U10959,Mónica Cruz Iglesias,mcruz@hotmail.com,+34 612 603 511,1999-06-22,day_pass,Entrada de día,2025-11-19 08:15,13.00,true
 E511277,U10307,Daniel León Gómez,danielleon7@outlook.com,+34 746 051 351,1986-12-19,shop_order,Camiseta Bloque,2025-11-19 11:18,95.00,false
@@ -1695,7 +1696,7 @@ E514041,U10453,Alba Sanz Cruz,Albasanz@gmail.com,+34 757 394 333,2007-07-08,chec
 E510170,U10286,Andrea Fernández Marín,andrea_fernandez@gmail.com,+34 697 357 307,1994-08-17,checkin,membership,2025-11-28 19:10,0.00,false
 E502196,U10051,Víctor Prieto Alonso,victor.prieto@gmail.com,+34 689 357 804,1980-12-17,checkin,membership,2025-11-28 19:15,0.00,true
 E518211,U10667,Natalia Torres Flores,natalia.torres72@icloud.com,+34 679 364 496,1981-08-07,checkin,bono10,2025-11-28 20:40,0.00,false
-E523835,U11462,Laura Guerrero López,lauraguerrero44@gmail.com,+34 633 851 498,1977-02-27,day_pass,Entrada de día,2025-11-29 09:05,13.00,true
+E523835,U11471,Laura Guerrero López,lauralopez96@outlook.com,+34 633 851 498,1977-02-27,day_pass,Entrada de día,2025-11-29 09:05,13.00,true
 E503122,U10081,Nicolás Núñez Lozano,Nicolasnunez38@yahoo.es,+34 664 299 382,1980-05-28,checkin,membership,2025-11-29 10:45,0.00,true
 E506173,U10175,Laura León Rubio,lauraleon56@hotmail.com,+34 734 635 469,1999-02-14,checkin,membership,2025-11-29 11:00,0.00,true
 E504254,U10110,Raquel Ortiz Cruz,raquel.ortiz88@gmail.com,+34 699 501 089,1997-11-03,checkin,membership,2025-11-29 13:30,0.00,true
@@ -1760,7 +1761,6 @@ E508435,U10224,Leire Molina Navarro,lmolina@hotmail.com,+34 742 982 839,1983-09-
 E508438,U10224,Leire Molina Navarro,lmolina@hotmail.com,+34 742 982 839,1983-09-18,checkin,membership,2025-12-04 18:50,0.00,false
 E517458,U10616,Inés Vázquez Ramírez,inesvazquez@yahoo.es,+34 694 366 855,1998-07-13,checkin,bono10,2025-12-04 19:20,0.00,true
 E512499,U10376,Laura Ramos Núñez,laura.ramos91@gmail.com,+34 664 566 814,2006-09-04,checkin,bono10,2025-12-04 19:30,0.00,true
-E523827,U11471,Laura Guerrero López,lauralopez96@outlook.com,+34 633 851 498,1977-02-27,account_created,,2025-12-04 19:45,0.00,true
 E503288,U10090,Julia Hernández Ortiz,julia.hernandez70@gmail.com,+34 624 119 284,1977-07-23,membership_month,Cuota mensual,2025-12-04 20:12,55.00,false
 E503293,U10090,Julia Hernández Ortiz,julia.hernandez70@gmail.com,+34 624 119 284,1977-07-23,checkin,membership,2025-12-04 20:15,0.00,false
 E503807,U10098,Mario Molina Peña,mario.molina98@yahoo.es ,+34 772 708 107,1982-11-21,membership_month,Cuota mensual,2025-12-05 09:07,55.00,true
@@ -3208,7 +3208,6 @@ E522997,U11141,Inés Blanco Jiménez,inesblanco95@hotmail.com,+34 757 639 798,19
 E515012,U10486,Hugo Díaz Fernández,hugodiaz34@gmail.com,+34 796 725 949,1974-09-04,checkin,bono10,2026-04-24 19:40,0.00,true
 E516120,U10535,Tomás Márquez Iglesias,tomasmarquez@gmail.com,+34 696 209 691,1978-10-15,checkin,bono10,2026-04-24 20:05,0.00,true
 E514722,U10482,Cristina Ruiz Gallego,cristinaruiz@icloud.com,+34 672 340 152,1976-04-04,checkin,bono10,2026-04-24 20:10,0.00,true
-E523141,U11188,Javier Moreno Núñez,javier.nunez96@icloud.com,+34 715 696 441,1985-12-16,account_created,,2026-04-24 21:40,0.00,false
 E518258,U10667,Natalia Torres Flores,natalia.torres72@icloud.com,+34 679 364 496,1981-08-07,checkin,bono10,2026-04-24 22:05,0.00,false
 E501379,U10032,Daniel Navarro Suárez,dnavarro@yahoo.es,+34 682 435 974,1985-07-12,checkin,membership,2026-04-25 08:45,0.00,true
 E521862,U10831,Hugo Cortés Delgado, hcortes@outlook.com,+34 794 556 113,2009-08-25,checkin,bono10,2026-04-25 09:05,0.00,false
@@ -4159,7 +4158,6 @@ E516051,U10529,Jorge Romero Domínguez,jorge_romero@icloud.com,+34 633 895 653,2
 E516053,U10529,Jorge Romero Domínguez,jorge_romero@icloud.com,+34 633 895 653,2005-03-27,checkin,bono10,2026-07-14 18:45,0.00,true
 E523698,U11410,Carmen Álvarez Medina,carmen.alvarez75@outlook.com,+34 618 472 386,1981-09-09,account_created,,2026-07-14 19:05,0.00,true
 E523701,U11410,Carmen Álvarez Medina,carmen.alvarez75@outlook.com,+34 618 472 386,1981-09-09,day_pass,Entrada de día,2026-07-14 19:15,13.00,true
-E522990,U11147,Inés Blanco Jiménez,ijimenez@gmail.com,+34 757 639 798,1978-05-21,account_created,,2026-07-14 19:30,0.00,true
 E505327,U10140,Gonzalo Ortiz Ortega,gonzalo.ortiz75@icloud.com,+34 642 772 243,1996-05-11,checkin,membership,2026-07-14 21:00,0.00,false
 E517758,U10632,Claudia Gutiérrez Pérez,claudiagutierrez16@yahoo.es ,+34 779 798 170,2007-12-25,checkin,bono10,2026-07-14 21:05,0.00,false
 E518082,U10664,Paula Vidal Méndez,paulavidal15@gmail.com,+34 686 623 330,2000-02-09,checkin,bono10,2026-07-15 12:30,0.00,true
@@ -4233,6 +4231,7 @@ E514383,U10467,Paula Martínez Medina,paulamartinez@hotmail.com,+34 732 329 211,
 E514386,U10467,Paula Martínez Medina,paulamartinez@hotmail.com,+34 732 329 211,2008-07-14,checkin,bono10,2026-07-20 15:00,0.00,true
 E517381,U10608,Natalia González Lozano,nataliagonzalez@yahoo.es,+34 683 484 507,2001-10-10,checkin,bono10,2026-07-20 15:30,0.00,true
 E506063,U10163,Patricia Ramírez Núñez,patricia_ramirez@gmail.com,+34 631 522 918,2003-05-21,checkin,membership,2026-07-20 18:20,0.00,false
+E522990,U11147,Inés Blanco Jiménez,ijimenez@gmail.com,+34 757 639 798,1978-05-21,account_created,,2026-07-20 19:30,0.00,true
 E522452,U10916,Héctor Garrido Ruiz,hector.garrido97@gmail.com,+34 727 594 947,1988-12-17,day_pass,Entrada de día,2026-07-20 20:10,13.00,true
 E511660,U10331,Gonzalo Medina Muñoz,gonzalomedina49@hotmail.com,+34 718 833 677,2008-10-26,checkin,bono10,2026-07-20 20:15,0.00,false
 E502324,U10051,Víctor Prieto Alonso,victor.prieto@gmail.com,+34 689 357 804,1980-12-17,checkin,membership,2026-07-20 20:30,0.00,true
@@ -4325,6 +4324,7 @@ E514536,U10479,Ignacio Alonso Romero,ignacio.alonso78@gmail.com ,+34 626 911 810
 E507402,U10207,Diego Márquez Rodríguez,diego.marquez85@yahoo.es,+34 644 543 144,1981-10-24,checkin,membership,2026-07-28 08:20,0.00,false
 E506482,U10181,Patricia Prieto Morales,patriciaprieto@icloud.com,+34 696 408 384,1987-10-27,checkin,membership,2026-07-28 10:05,0.00,true
 E507896,U10220,Raquel Márquez Navarro,raquel_marquez@yahoo.es,+34 767 113 268,1993-11-10,checkin,membership,2026-07-28 11:15,0.00,false
+E522727,U11058,Noelia Molina Peña,noeliapena11@gmail.com,+34 683 541 453,1998-02-09,account_created,,2026-07-28 11:45,0.00,true
 E516059,U10529,Jorge Romero Domínguez,jorge_romero@icloud.com,+34 633 895 653,2005-03-27,checkin,bono10,2026-07-28 13:40,0.00,true
 E509212,U10237,David Delgado Medina,daviddelgado96@gmail.com,+34 624 737 325,1982-11-25,checkin,membership,2026-07-28 17:20,0.00,false
 E510314,U10286,Andrea Fernández Marín,andrea_fernandez@gmail.com,+34 697 357 307,1994-08-17,checkin,membership,2026-07-28 19:20,0.00,false
@@ -4768,6 +4768,7 @@ E506509,U10181,Patricia Prieto Morales,patriciaprieto@icloud.com,+34 696 408 384
 E509231,U10237,David Delgado Medina,daviddelgado96@gmail.com,+34 624 737 325,1982-11-25,membership_month,Cuota mensual,2026-09-01 11:57,55.00,false
 E509232,U10237,David Delgado Medina,daviddelgado96@gmail.com,+34 624 737 325,1982-11-25,checkin,membership,2026-09-01 12:00,0.00,false
 E516069,U10529,Jorge Romero Domínguez,jorge_romero@icloud.com,+34 633 895 653,2005-03-27,checkin,bono10,2026-09-01 14:20,0.00,true
+E511437,U10317,Rocío Navarro Castillo,rocio.castillo97@hotmail.com,+34 631 626 971,1986-02-26,account_created,,2026-09-01 21:20,0.00,true
 E510330,U10286,Andrea Fernández Marín,andrea_fernandez@gmail.com,+34 697 357 307,1994-08-17,membership_month,Cuota mensual,2026-09-02 09:17,55.00,false
 E510334,U10286,Andrea Fernández Marín,andrea_fernandez@gmail.com,+34 697 357 307,1994-08-17,checkin,membership,2026-09-02 09:20,0.00,false
 E509003,U10231,Víctor Domínguez Márquez,victor.dominguez90@gmail.com,+34 755 111 149,1977-07-16,membership_month,Cuota mensual,2026-09-02 13:27,55.00,true
@@ -4840,7 +4841,6 @@ E509521,U10261,Patricia López Rodríguez,plopez@gmail.com,+34 651 967 512,1981-
 E509524,U10261,Patricia López Rodríguez,plopez@gmail.com,+34 651 967 512,1981-07-17,checkin,membership,2026-09-06 21:30,0.00,false
 E514455,U10473,Héctor Moreno Álvarez,hector.moreno80@gmail.com,+34 639 428 497,2001-01-25,checkin,bono10,2026-09-06 22:00,0.00,true
 E517394,U10608,Natalia González Lozano,nataliagonzalez@yahoo.es,+34 683 484 507,2001-10-10,checkin,bono10,2026-09-07 11:40,0.00,true
-E522727,U11058,Noelia Molina Peña,noeliapena11@gmail.com,+34 683 541 453,1998-02-09,account_created,,2026-09-07 11:45,0.00,true
 E512068,U10352,Marta Álvarez Gutiérrez,marta.alvarez95@hotmail.com,+34 639 508 078,1979-06-27,bono10_purchase,Bono 10 sesiones,2026-09-07 13:00,110.00,false
 E512071,U10352,Marta Álvarez Gutiérrez,marta.alvarez95@hotmail.com,+34 639 508 078,1979-06-27,checkin,bono10,2026-09-07 13:05,0.00,false
 E512888,U10392,Silvia Guerrero Ortega,silvia.guerrero@icloud.com,+34 625 134 330,1997-06-14,checkin,bono10,2026-09-07 17:15,0.00,true
@@ -4995,7 +4995,7 @@ E520654,U10780,Beatriz Ortega Hernández,beatriz.ortega91@yahoo.es,+34 681 359 3
 E505635,U10147,Pablo Lozano Prieto,pablolozano@icloud.com,+34 663 290 915,1977-07-05,checkin,membership,2026-09-18 18:50,0.00,false
 E517576,U10616,Inés Vázquez Ramírez,inesvazquez@yahoo.es,+34 694 366 855,1998-07-13,checkin,bono10,2026-09-18 19:00,0.00,true
 E504976,U10131,Patricia Herrera Martín,patricia_herrera@hotmail.com,+34 668 804 305,1986-10-15,checkin,membership,2026-09-18 19:15,0.00,true
-E511469,U10315,Rocío Navarro Castillo,rocionavarro@outlook.com,+34 631 626 971,1986-02-26,checkin,bono10,2026-09-18 19:45,0.00,true
+E511469,U10317,Rocío Navarro Castillo,rocio.castillo97@hotmail.com,+34 631 626 971,1986-02-26,checkin,bono10,2026-09-18 19:45,0.00,true
 E522468,U10921,Noelia Méndez Vidal,noelia.mendez70@gmail.com,+34 631 830 867,1987-08-03,day_pass,Entrada de día,2026-09-18 20:10,13.00,true
 E503971,U10098,Mario Molina Peña,mario.molina98@yahoo.es ,+34 772 708 107,1982-11-21,checkin,membership,2026-09-18 21:10,0.00,true
 E510866,U10301,Paula Cortés Prieto,pcortes@gmail.com,+34 660 351 812,1998-10-13,checkin,membership,2026-09-18 21:40,0.00,true
@@ -5138,7 +5138,6 @@ E508616,U10224,Leire Molina Navarro,lmolina@hotmail.com,+34 742 982 839,1983-09-
 E519851,U10734,Gonzalo Márquez Calvo,gonzalo.marquez94@gmail.com,+34 742 562 397,1977-01-19,checkin,bono10,2026-10-01 20:50,0.00,true
 E503632,U10094,Alba Garrido Vázquez,ALBA_GARRIDO@OUTLOOK.COM,+34 625 482 321,1992-09-10,membership_month,Cuota mensual,2026-10-01 21:02,55.00,true
 E503639,U10094,Alba Garrido Vázquez,ALBA_GARRIDO@OUTLOOK.COM,+34 625 482 321,1992-09-10,checkin,membership,2026-10-01 21:05,0.00,true
-E511437,U10317,Rocío Navarro Castillo,rocio.castillo97@hotmail.com,+34 631 626 971,1986-02-26,account_created,,2026-10-01 21:20,0.00,true
 E511474,U10317,Rocío Navarro Castillo,rocio.castillo97@hotmail.com,+34 631 626 971,1986-02-26,checkin,bono10,2026-10-02 09:00,0.00,true
 E521918,U10831,Hugo Cortés Delgado, hcortes@outlook.com,+34 794 556 113,2009-08-25,checkin,bono10,2026-10-02 11:10,0.00,false
 E511948,U10344,Claudia Cortés Gómez,claudia.cortes@icloud.com,+34 751 125 191,1989-09-17,checkin,bono10,2026-10-02 12:30,0.00,true
@@ -5699,6 +5698,7 @@ E501470,U10032,Daniel Navarro Suárez,dnavarro@yahoo.es,+34 682 435 974,1985-07-
 E517095,U10584,Leire Vidal Jiménez,leirevidal96@outlook.com,+34 659 992 190,1993-02-09,checkin,bono10,2026-11-07 10:40,0.00,false
 E517683,U10623,Ana Delgado Navarro,anadelgado24@hotmail.com,+34 653 178 992,2005-08-25,checkin,bono10,2026-11-07 13:05,0.00,true
 E511696,U10331,Gonzalo Medina Muñoz,gonzalomedina49@hotmail.com,+34 718 833 677,2008-10-26,checkin,bono10,2026-11-07 14:15,0.00,false
+E502392,U10063,Elena Medina Navarro,elenanavarro@icloud.com,+34 614 282 208,2003-08-28,account_created,,2026-11-07 18:30,0.00,true
 E500449,U10006,Paula Sanz Cano,paulasanz@gmail.com,+34 667 849 276,2008-06-22,membership_month,Cuota mensual,2026-11-07 19:12,55.00,true
 E500452,U10006,Paula Sanz Cano,paulasanz@gmail.com,+34 667 849 276,2008-06-22,checkin,membership,2026-11-07 19:15,0.00,true
 E511261,U10307,Daniel León Gómez,danielleon7@outlook.com,+34 746 051 351,1986-12-19,membership_month,Cuota mensual,2026-11-07 19:27,55.00,false
@@ -5722,6 +5722,7 @@ E507461,U10207,Diego Márquez Rodríguez,diego.marquez85@yahoo.es,+34 644 543 14
 E507467,U10207,Diego Márquez Rodríguez,diego.marquez85@yahoo.es,+34 644 543 144,1981-10-24,checkin,membership,2026-11-09 09:20,0.00,false
 E521952,U10840,Cristina León Molina,cristina.leon@icloud.com,+34 651 218 824,1992-01-07,bono10_purchase,Bono 10 sesiones,2026-11-09 10:00,110.00,false
 E521956,U10840,Cristina León Molina,cristina.leon@icloud.com,+34 651 218 824,1992-01-07,checkin,bono10,2026-11-09 10:05,0.00,false
+E521949,U10841,Cristina León Molina,cmolina@icloud.com,+34 651 218 824,1992-01-07,account_created,,2026-11-09 11:00,0.00,false
 E521942,U10840,Cristina León Molina,cristina.leon@icloud.com,+34 651 218 824,1992-01-07,account_created,,2026-11-09 11:05,0.00,false
 E512087,U10352,Marta Álvarez Gutiérrez,marta.alvarez95@hotmail.com,+34 639 508 078,1979-06-27,checkin,bono10,2026-11-09 14:05,0.00,false
 E522107,U10857,Laura Gutiérrez Iglesias,lgutierrez@gmail.com,+34 621 118 854,1979-05-19,checkin,bono10,2026-11-09 18:00,0.00,true
@@ -5755,8 +5756,8 @@ E501815,U10034,Mónica Gil Castillo,mgil@gmail.com,+34 687 569 097,1996-09-24,me
 E501819,U10034,Mónica Gil Castillo,mgil@gmail.com,+34 687 569 097,1996-09-24,checkin,membership,2026-11-11 18:05,0.00,false
 E513277,U10412,Óscar Sanz Pérez,oscar.sanz@yahoo.es,+34 631 417 495,1993-07-11,checkin,bono10,2026-11-11 18:30,0.00,true
 E500554,U10007,Nicolás Gallego Márquez,nicolas.gallego@hotmail.com,+34 616 285 193,1989-12-15,checkin,membership,2026-11-11 19:05,0.00,true
-E502434,U10059,Elena Medina Navarro,elenamedina92@outlook.com,+34 614 282 208,2003-08-28,membership_month,Cuota mensual,2026-11-11 19:07,55.00,true
-E502435,U10059,Elena Medina Navarro,elenamedina92@outlook.com,+34 614 282 208,2003-08-28,checkin,membership,2026-11-11 19:10,0.00,true
+E502434,U10063,Elena Medina Navarro,elenanavarro@icloud.com,+34 614 282 208,2003-08-28,membership_month,Cuota mensual,2026-11-11 19:07,55.00,true
+E502435,U10063,Elena Medina Navarro,elenanavarro@icloud.com,+34 614 282 208,2003-08-28,checkin,membership,2026-11-11 19:10,0.00,true
 E520593,U10774,Noelia Domínguez Ramos,noelia.dominguez91@hotmail.com,+34 667 225 574,1993-07-14,checkin,bono10,2026-11-11 19:40,0.00,true
 E519271,U10702,Mónica Prieto Navarro,MONICA_PRIETO@OUTLOOK.COM,+34 671 389 653,1985-06-22,checkin,bono10,2026-11-11 20:40,0.00,true
 E500064,U10005,Patricia Martín Jiménez,patricia.martin96@hotmail.com,+34 613 100 609,1984-07-09,membership_month,Cuota mensual,2026-11-11 21:27,55.00,true
@@ -5859,11 +5860,12 @@ E501825,U10034,Mónica Gil Castillo,mgil@gmail.com,+34 687 569 097,1996-09-24,ch
 E510031,U10274,Ignacio Delgado Garrido,ignaciodelgado9@yahoo.es,+34 683 935 516,1984-02-24,checkin,membership,2026-11-18 19:20,0.00,true
 E523890,U11483,Javier Jiménez González,javierjimenez74@outlook.com,+34 625 635 567,1990-06-21,account_created,,2026-11-18 19:45,0.00,false
 E519660,U10718,Leire Peña Hernández,lpena@gmail.com,+34 697 743 213,2006-01-20,checkin,bono10,2026-11-18 20:05,0.00,false
-E502440,U10059,Elena Medina Navarro,elenamedina92@outlook.com,+34 614 282 208,2003-08-28,checkin,membership,2026-11-18 20:15,0.00,true
+E502440,U10063,Elena Medina Navarro,elenanavarro@icloud.com,+34 614 282 208,2003-08-28,checkin,membership,2026-11-18 20:15,0.00,true
 E523897,U11483,Javier Jiménez González,javierjimenez74@outlook.com,+34 625 635 567,1990-06-21,day_pass,Entrada de día,2026-11-18 20:45,13.00,false
 E503670,U10094,Alba Garrido Vázquez,ALBA_GARRIDO@OUTLOOK.COM,+34 625 482 321,1992-09-10,checkin,membership,2026-11-18 21:10,0.00,true
 E515680,U10504,Rodrigo Lozano Castro,rodrigolozano@gmail.com,+34 795 311 899,1983-10-21,checkin,bono10,2026-11-18 21:15,0.00,true
 E518001,U10648,David Navarro Delgado,david.navarro@gmail.com,+34 640 643 238,1984-06-11,checkin,bono10,2026-11-18 21:20,0.00,true
+E523141,U11188,Javier Moreno Núñez,javier.nunez96@icloud.com,+34 715 696 441,1985-12-16,account_created,,2026-11-18 21:40,0.00,false
 E517100,U10584,Leire Vidal Jiménez,leirevidal96@outlook.com,+34 659 992 190,1993-02-09,checkin,bono10,2026-11-18 22:30,0.00,false
 E510896,U10301,Paula Cortés Prieto,pcortes@gmail.com,+34 660 351 812,1998-10-13,checkin,membership,2026-11-19 07:10,0.00,true
 E524294,U11622,Natalia Garrido Romero,nataliagarrido83@gmail.com,+34 624 707 700,1999-06-14,account_created,,2026-11-19 09:00,0.00,true
@@ -5875,6 +5877,7 @@ E513599,U10431,Noelia Ortega Marín,noelia_ortega@icloud.com,+34 788 215 102,197
 E511080,U10306,Joaquín Delgado Jiménez,joaquin.delgado71@icloud.com,+34 637 566 006,1983-08-04,checkin,membership,2026-11-19 18:40,0.00,false
 E512694,U10383,Íñigo Domínguez Jiménez,inigodominguez4@gmail.com,+34 636 186 275,1997-07-25,checkin,bono10,2026-11-19 18:50,0.00,false
 E520679,U10780,Beatriz Ortega Hernández,beatriz.ortega91@yahoo.es,+34 681 359 378,1975-07-01,checkin,bono10,2026-11-19 19:00,0.00,false
+E522593,U10998,Martín Garrido León,martin.leon@gmail.com,+34 641 155 599,1980-02-22,account_created,,2026-11-19 19:00,0.00,true
 E524190,U11579,Andrea Herrera Morales,andrea.herrera70@gmail.com,+34 683 508 196,1976-05-11,day_pass,Entrada de día,2026-11-19 19:00,13.00,false
 E503484,U10090,Julia Hernández Ortiz,julia.hernandez70@gmail.com,+34 624 119 284,1977-07-23,checkin,membership,2026-11-19 19:20,0.00,false
 E508640,U10224,Leire Molina Navarro,lmolina@hotmail.com,+34 742 982 839,1983-09-18,checkin,membership,2026-11-19 19:20,0.00,false
@@ -5965,6 +5968,7 @@ E520602,U10774,Noelia Domínguez Ramos,noelia.dominguez91@hotmail.com,+34 667 22
 E523423,U11305,Iván Marín Moreno,ivanmarin@gmail.com,+34 652 512 250,2007-06-11,day_pass,Entrada de día,2026-11-26 13:00,13.00,false
 E523417,U11305,Iván Marín Moreno,ivanmarin@gmail.com,+34 652 512 250,2007-06-11,account_created,,2026-11-26 13:40,0.00,true
 E519880,U10734,Gonzalo Márquez Calvo,gonzalo.marquez94@gmail.com,+34 742 562 397,1977-01-19,checkin,bono10,2026-11-26 18:20,0.00,true
+E517116,U10596,Claudia Gómez Sanz,claudiasanz34@gmail.com,+34 617 728 439,1986-06-16,account_created,,2026-11-26 20:20,0.00,false
 E521127,U10810,Rocío Sánchez Hernández,rsanchez@yahoo.es,+34 667 286 412,1982-10-05,bono10_purchase,Bono 10 sesiones,2026-11-26 20:40,110.00,true
 E511425,U10312,Javier Iglesias Cano,javier_iglesias@icloud.com,+34 678 512 473,1993-07-16,checkin,bono10,2026-11-26 20:45,0.00,true
 E521134,U10810,Rocío Sánchez Hernández,rsanchez@yahoo.es,+34 667 286 412,1982-10-05,checkin,bono10,2026-11-26 20:45,0.00,true
@@ -6009,7 +6013,7 @@ E517426,U10608,Natalia González Lozano,nataliagonzalez@yahoo.es,+34 683 484 507
 E522717,U11042,Pablo Núñez Moreno,pablonunez@gmail.com,+34 658 751 778,1997-02-12,day_pass,Entrada de día,2026-11-30 14:40,13.00,true
 E502178,U10043,Carmen Díaz García,carmen.diaz80@gmail.com,+34 662 233 367,1991-10-16,checkin,membership,2026-11-30 15:05,0.00,true
 E513960,U10451,Andrea Blanco Cano,andreablanco@gmail.com,+34 676 027 027,1998-08-14,checkin,bono10,2026-11-30 17:15,0.00,true
-E502446,U10059,Elena Medina Navarro,elenamedina92@outlook.com,+34 614 282 208,2003-08-28,checkin,membership,2026-11-30 17:30,0.00,true
+E502446,U10063,Elena Medina Navarro,elenanavarro@icloud.com,+34 614 282 208,2003-08-28,checkin,membership,2026-11-30 17:30,0.00,true
 E500567,U10007,Nicolás Gallego Márquez,nicolas.gallego@hotmail.com,+34 616 285 193,1989-12-15,checkin,membership,2026-11-30 20:45,0.00,true
 E522114,U10857,Laura Gutiérrez Iglesias,lgutierrez@gmail.com,+34 621 118 854,1979-05-19,checkin,bono10,2026-11-30 20:50,0.00,true
 E514579,U10479,Ignacio Alonso Romero,ignacio.alonso78@gmail.com ,+34 626 911 810,1999-02-22,checkin,bono10,2026-11-30 21:20,0.00,false
@@ -6031,6 +6035,7 @@ E511966,U10344,Claudia Cortés Gómez,claudia.cortes@icloud.com,+34 751 125 191,
 E500077,U10005,Patricia Martín Jiménez,patricia.martin96@hotmail.com,+34 613 100 609,1984-07-09,shop_order,Magnesio 300g,2026-12-02 13:42,25.00,true
 E500679,U10008,Sofía Gutiérrez Ortiz,sofia.gutierrez82@hotmail.com,+34 610 640 963,1988-12-08,membership_month,Cuota mensual,2026-12-02 15:17,55.00,true
 E500685,U10008,Sofía Gutiérrez Ortiz,sofia.gutierrez82@hotmail.com,+34 610 640 963,1988-12-08,checkin,membership,2026-12-02 15:20,0.00,true
+E523216,U11213,Sergio Serrano Serrano,sergio_serrano@icloud.com,+34 744 631 982,1996-07-10,account_created,,2026-12-02 18:00,0.00,false
 E521306,U10811,Marcos Castro Iglesias,mcastro@gmail.com,+34 719 546 240,2005-04-11,checkin,bono10,2026-12-02 19:40,0.00,true
 E514261,U10456,Cristina Díaz Ramos,cristinadiaz54@gmail.com,+34 642 521 353,1978-07-19,checkin,bono10,2026-12-02 20:00,0.00,true
 E520689,U10780,Beatriz Ortega Hernández,beatriz.ortega91@yahoo.es,+34 681 359 378,1975-07-01,checkin,bono10,2026-12-02 20:40,0.00,false
@@ -6107,8 +6112,3 @@ E520928,U10796,Aitana Ortiz León,aortiz@gmail.com,+34 665 128 187,1977-09-14,ch
 E507486,U10207,Diego Márquez Rodríguez,diego.marquez85@yahoo.es,+34 644 543 144,1981-10-24,checkin,membership,2026-12-14 07:20,0.00,false
 E507972,U10220,Raquel Márquez Navarro,raquel_marquez@yahoo.es,+34 767 113 268,1993-11-10,checkin,membership,2026-12-14 10:45,0.00,false
 E522907,U11120,Rubén Garrido Santos,ruben.garrido@icloud.com,+34 636 389 967,2009-08-22,day_pass,Entrada de día,2026-12-14 19:45,13.00,false
-E521949,U10841,Cristina León Molina,cmolina@icloud.com,+34 651 218 824,1992-01-07,account_created,,2026-12-19 11:00,0.00,false
-E502392,U10063,Elena Medina Navarro,elenanavarro@icloud.com,+34 614 282 208,2003-08-28,account_created,,2027-02-06 18:30,0.00,true
-E522593,U10998,Martín Garrido León,martin.leon@gmail.com,+34 641 155 599,1980-02-22,account_created,,2027-02-18 19:00,0.00,true
-E523216,U11213,Sergio Serrano Serrano,sergio_serrano@icloud.com,+34 744 631 982,1996-07-10,account_created,,2027-04-07 18:00,0.00,false
-E517116,U10596,Claudia Gómez Sanz,claudiasanz34@gmail.com,+34 617 728 439,1986-06-16,account_created,,2027-05-09 20:20,0.00,false

@@ -187,7 +187,8 @@ for (const p of people) {
   const climbs = ["member", "bono", "occasional"].includes(p.archetype);
   if (climbs || p.archetype === "prospect_app") {
     const accs = [appAccount(p, p.email, atHour(p.start, p.prefHour))];
-    if (p.email2) accs.push(appAccount(p, p.email2, atHour(new Date(p.start.getTime() + int(40, 200) * DAY), p.prefHour)));
+    // second account opened part-way through the person's activity (never after it, never after the export date)
+    if (p.email2) accs.push(appAccount(p, p.email2, atHour(randDate(p.start, new Date(Math.min(p.end.getTime(), END.getTime() - DAY))), p.prefHour)));
     let optIn = p.optIn;
     for (const acc of accs) appRow(p, acc, "account_created", "", acc.created, 0, optIn);
     const accAt = (d: Date) => (accs.length > 1 && d >= accs[1].created ? accs[1] : accs[0]);
@@ -247,7 +248,8 @@ function cafeRow(p: Person, at: Date, item: string, category: string, amount: nu
 
 // courses source
 function courseRow(p: Person, form: string, course: string, price: number, at: Date, opts: Partial<Row> = {}) {
-  let email = p.email, mobile = phoneFmt(p.phone);
+  let email = p.email;
+  const mobile = phoneFmt(p.phone);
   if (caseSpace.has(p.pid) && chance(0.5)) email = email.toUpperCase();
   const r: Row = { signup_id: `S${signup += int(1, 5)}`, full_name: messyName(p), email, mobile, birth_date: dmy(p.birth), city: chance(0.9) ? p.city : "",
     form, course, level: form === "course" ? p.level : "", signed_up_on: dmy(at), price_eur: price.toFixed(2),
