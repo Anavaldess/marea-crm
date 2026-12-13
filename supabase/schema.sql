@@ -90,6 +90,7 @@ create table contact (
   phone_norm      text,              -- primary phone, +34XXXXXXXXX
   first_name      text,
   last_name       text,
+  name_key        text,              -- normalised "first-name first-surname", for pass 4 comparison only
   birth_date      date,
   city            text,
   climbing_level  text,              -- business layer: latest level declared in a course form
@@ -223,6 +224,10 @@ agg as (
     (select count(*) from visits v, asof where v.contact_id = c.contact_id
         and v.occurred_at >= asof.d - interval '90 days')                                        as visits_90d,
     (select max(occurred_at) from interaction i where i.contact_id = c.contact_id)                as last_interaction,
+    (select min(occurred_at) from interaction i where i.contact_id = c.contact_id
+        and i.type not in ('account_created','trial_request'))                                     as first_purchase,
+    (select max(occurred_at) from interaction i where i.contact_id = c.contact_id
+        and i.type not in ('account_created','trial_request'))                                     as last_purchase,
     (select coalesce(sum(amount_eur),0) from interaction i where i.contact_id = c.contact_id)     as spend_total,
     (select coalesce(sum(amount_eur),0) from interaction i, asof where i.contact_id = c.contact_id
         and i.occurred_at >= asof.d - interval '365 days')                                       as spend_12m,
@@ -262,10 +267,14 @@ select
   a.preferred_isodow, a.preferred_time, a.acquired_via,
   ntile(10) over (order by a.spend_12m desc, c.contact_id) as value_decile,   -- 1 = top 10% by 12-month spend
   -- lifecycle: derived, never typed
+  -- lifecycle: derived, never typed. A customer is anyone who has paid us (climbing, café, course, party);
+  -- a prospect is someone we know (app account, trial request) who never has.
+  a.first_purchase, a.last_purchase,
+  (asof.d - a.last_purchase::date)                    as days_since_last_purchase,
   case
-    when a.visits_total = 0 then 'prospect'
-    when asof.d - a.last_visit::date > 90 then 'lapsed'
-    when a.visits_total = 1 or asof.d - a.first_visit::date <= 60 then 'new'
+    when a.last_purchase is null then 'prospect'
+    when asof.d - a.last_purchase::date > 90 then 'lapsed'
+    when asof.d - a.first_purchase::date <= 60 then 'new'
     else 'regular'
   end as lifecycle_stage,
   -- consent: the most recent event per channel wins; on a tie, the refusal wins; no event = no consent
