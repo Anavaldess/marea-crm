@@ -57,7 +57,7 @@ export default async function Contacts({ searchParams }: PageProps<"/contacts">)
       <Table head={["ID", "Name", "Email", "Phone", "Stage", "Consent", "Last purchase", "12m spend", "Sources"]}>
         {rows.map((r) => (
           <tr key={r.contact_id} className="hover:bg-stone-50">
-            <td className="py-2 pr-3 tabular-nums"><Link className="text-orange-700 underline" href={`/contacts/${r.contact_id}`}>{r.contact_id}</Link></td>
+            <td className="py-2 pr-3 tabular-nums"><Link className="text-sky-700 underline" href={`/contacts/${r.contact_id}`}>{r.contact_id}</Link></td>
             <td className="py-2 pr-3"><Link href={`/contacts/${r.contact_id}`}>{[r.first_name, r.last_name].filter(Boolean).join(" ") || <span className="text-stone-400">(no name)</span>}</Link></td>
             <td className="py-2 pr-3 text-stone-600">{r.email_norm ?? <span className="text-stone-400">—</span>}</td>
             <td className="py-2 pr-3 text-stone-600 tabular-nums">{r.phone_norm ?? <span className="text-stone-400">—</span>}</td>

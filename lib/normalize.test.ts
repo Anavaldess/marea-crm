@@ -4,7 +4,7 @@ import { normEmail, normPhone, normName, nameKey, normDate, normAmount, normBool
 describe("normEmail", () => {
   it("trims and lowercases", () => expect(normEmail("  Maria.Lopez@Hotmail.com ")).toBe("maria.lopez@hotmail.com"));
   it("removes gmail dots and +tags, but only on gmail", () => {
-    expect(normEmail("ma.ria.lopez+bloque@gmail.com")).toBe("marialopez@gmail.com");
+    expect(normEmail("ma.ria.lopez+marea@gmail.com")).toBe("marialopez@gmail.com");
     expect(normEmail("maria.lopez+x@googlemail.com")).toBe("marialopez@gmail.com");
     expect(normEmail("maria.lopez+x@outlook.com")).toBe("maria.lopez+x@outlook.com");
   });

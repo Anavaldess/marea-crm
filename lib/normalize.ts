@@ -101,7 +101,7 @@ export function normBool(raw: string | null | undefined): boolean | null {
   return null;
 }
 
-/** Café loyalty card: digits only. */
+/** Beach-hut loyalty card: digits only. */
 export function normCard(raw: string | null | undefined): string | null {
   if (raw == null) return null;
   const s = raw.trim();

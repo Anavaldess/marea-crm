@@ -1,5 +1,5 @@
 /**
- * Synthetic data generator for the Bloque Boulder Club CRM.
+ * Synthetic data generator for the Marea Surf School CRM (Somo, Cantabria).
  *
  * EVERYTHING HERE IS INVENTED. Names are random combinations of common Spanish
  * first names and surnames, emails and phones are generated, no row comes from
@@ -32,7 +32,7 @@ function shuffle<T>(xs: T[]): T[] { for (let i = xs.length - 1; i > 0; i--) { co
 const FIRST_F = ["María","Lucía","Paula","Laura","Marta","Sara","Carmen","Ana","Irene","Elena","Claudia","Nerea","Alba","Andrea","Noelia","Inés","Julia","Sofía","Rocío","Beatriz","Ainhoa","Lorena","Cristina","Natalia","Raquel","Patricia","Silvia","Mónica","Leire","Aitana"];
 const FIRST_M = ["Pablo","Javier","Daniel","Alejandro","David","Sergio","Adrián","Álvaro","Diego","Hugo","Mario","Iván","Rubén","Jorge","Marcos","Óscar","Raúl","Víctor","Andrés","Gonzalo","Íñigo","Nicolás","Martín","Héctor","Tomás","Joaquín","Ignacio","Samuel","Rodrigo","Lucas"];
 const SURN = ["García","Fernández","González","Rodríguez","López","Martínez","Sánchez","Pérez","Gómez","Martín","Jiménez","Ruiz","Hernández","Díaz","Moreno","Muñoz","Álvarez","Romero","Alonso","Gutiérrez","Navarro","Torres","Domínguez","Vázquez","Ramos","Gil","Ramírez","Serrano","Blanco","Molina","Morales","Suárez","Ortega","Delgado","Castro","Ortiz","Rubio","Marín","Sanz","Núñez","Iglesias","Medina","Garrido","Cortés","Castillo","Santos","Lozano","Guerrero","Cano","Prieto","Méndez","Cruz","Calvo","Gallego","Vidal","León","Márquez","Herrera","Peña","Flores"];
-const CITIES = ["Madrid","Madrid","Madrid","Madrid","Getafe","Leganés","Alcorcón","Pozuelo de Alarcón","Las Rozas","Alcobendas","Móstoles","Rivas-Vaciamadrid"];
+const CITIES = ["Santander","Santander","Santander","Somo","Ribamontán al Mar","Torrelavega","Laredo","Bilbao","Madrid","Madrid","Valladolid","Burgos"];
 const DOMAINS = ["gmail.com","gmail.com","gmail.com","hotmail.com","yahoo.es","outlook.com","icloud.com"];
 
 const START = new Date("2025-01-02T00:00:00");
@@ -40,7 +40,7 @@ const END = new Date("2026-12-14T21:00:00");
 const DAY = 86400000;
 
 // ---------- people ----------
-type Archetype = "member" | "bono" | "occasional" | "course_only" | "prospect_app" | "prospect_web" | "cafe_only" | "parent";
+type Archetype = "member" | "bono" | "occasional" | "course_only" | "prospect_app" | "prospect_web" | "shop_only" | "parent";
 interface Person {
   pid: string; first: string; last1: string; last2: string; email: string; email2?: string;
   phone: string; birth: Date; city: string; archetype: Archetype; level: string;
@@ -65,7 +65,7 @@ function makePhone(): string {
 const day = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const randDate = (a: Date, b: Date) => new Date(a.getTime() + rnd() * (b.getTime() - a.getTime()));
 
-const counts: Record<Archetype, number> = { member: 55, bono: 105, occasional: 140, course_only: 45, prospect_app: 40, prospect_web: 25, cafe_only: 30, parent: 15 };
+const counts: Record<Archetype, number> = { member: 55, bono: 105, occasional: 140, course_only: 45, prospect_app: 40, prospect_web: 25, shop_only: 30, parent: 15 };
 const people: Person[] = [];
 let n = 0;
 for (const [arch, k] of Object.entries(counts) as [Archetype, number][]) {
@@ -83,17 +83,17 @@ for (const [arch, k] of Object.entries(counts) as [Archetype, number][]) {
       email: makeEmail(first, last1), phone: makePhone(),
       birth: new Date(2026 - age, int(0, 11), int(1, 28)), city: pick(CITIES), archetype: arch,
       level: pick(["beginner", "beginner", "intermediate", "intermediate", "advanced"]),
-      prefDow: int(1, 7), prefHour: pick([8, 10, 13, 14, 18, 19, 19, 20, 20, 21]),
+      prefDow: int(1, 7), prefHour: pick([9, 10, 10, 11, 12, 16, 17, 18, 18, 19]),
       start, end, optIn: chance(0.62),
-      hasCard: arch === "cafe_only" || ((arch === "member" || arch === "bono") && chance(0.6)) || (arch === "occasional" && chance(0.15)),
+      hasCard: arch === "shop_only" || ((arch === "member" || arch === "bono") && chance(0.6)) || (arch === "occasional" && chance(0.15)),
       cardRegistered: true, defects: [],
     });
   }
 }
 
 // ---------- defect plans (who gets what) ----------
-const climbers = people.filter(p => ["member", "bono", "occasional"].includes(p.archetype));
-const pool = shuffle([...climbers]);
+const surfers = people.filter(p => ["member", "bono", "occasional"].includes(p.archetype));
+const pool = shuffle([...surfers]);
 const take = (k: number) => pool.splice(0, k);
 
 const twoAccounts = take(12);            // two app accounts, two emails, same phone  -> pass 3 should merge
@@ -120,15 +120,15 @@ const gmailVariants = pool.filter(p => p.email.endsWith("@gmail.com")).slice(0, 
 gmailVariants.forEach(p => pool.splice(pool.indexOf(p), 1));   // dots / +tags on gmail in the course form
 gmailVariants.forEach(p => p.defects.push("gmail_dot_or_plus_variant"));
 
-const anonCard = take(10);               // climbers whose café loyalty card was never registered (no phone): cannot be linked
-anonCard.forEach(p => { p.hasCard = true; p.cardRegistered = false; p.defects.push("unregistered_cafe_card"); });
-people.filter(p => p.archetype === "cafe_only").slice(0, 12).forEach(p => { p.cardRegistered = false; p.defects.push("unregistered_cafe_card"); });
+const anonCard = take(10);               // surfers whose beach-hut loyalty card was never registered (no phone): cannot be linked
+anonCard.forEach(p => { p.hasCard = true; p.cardRegistered = false; p.defects.push("unregistered_shop_card"); });
+people.filter(p => p.archetype === "shop_only").slice(0, 12).forEach(p => { p.cardRegistered = false; p.defects.push("unregistered_shop_card"); });
 
 const caseSpace = new Set(take(25).map(p => p.pid)); // email typed with caps / spaces in the app
 const revokers = new Set(shuffle(people.filter(p => p.optIn && ["member", "bono", "occasional"].includes(p.archetype))).slice(0, 15).map(p => p.pid));
 
-// courses: climbers that also took a course (cross-source overlap)
-const courseClimbers = shuffle(climbers.filter(p => !reviewCases.includes(p))).slice(0, 70);
+// courses: surfers that also took a course or camp (cross-source overlap)
+const courseSurfers = shuffle(surfers.filter(p => !reviewCases.includes(p))).slice(0, 70);
 
 let cardSeq = 100000;
 for (const p of people) if (p.hasCard) p.card = String(cardSeq += int(3, 40));
@@ -157,15 +157,15 @@ function nextVisit(from: Date, p: Person, gapDays: number): Date {
   // jump ~gapDays forward, then snap to preferred weekday 70% of the time
   let d = new Date(from.getTime() + Math.max(1, gapDays + int(-2, 2)) * DAY);
   if (chance(0.7)) { const dow = ((d.getDay() + 6) % 7) + 1; d = new Date(d.getTime() + ((p.prefDow - dow + 7) % 7) * DAY); }
-  return atHour(d, chance(0.75) ? p.prefHour : pick([10, 13, 18, 20]));
+  return atHour(d, chance(0.75) ? p.prefHour : pick([10, 12, 17, 18]));
 }
 
 // ---------- rows + ground truth ----------
 type Row = Record<string, string>;
-const app: Row[] = [], cafe: Row[] = [], courses: Row[] = [];
+const app: Row[] = [], shop: Row[] = [], courses: Row[] = [];
 const truth: { source: string; row: number; person: string }[] = [];
-const push = (src: "app" | "cafe" | "courses", r: Row, pid: string) => {
-  const arr = src === "app" ? app : src === "cafe" ? cafe : courses;
+const push = (src: "app" | "shop" | "courses", r: Row, pid: string) => {
+  const arr = src === "app" ? app : src === "shop" ? shop : courses;
   arr.push(r); truth.push({ source: src, row: arr.length, person: pid });   // row = 1-based position in the CSV = raw_id after loading
 };
 let appEv = 500000, ticket = 70000, signup = 3000, appUser = 10000;
@@ -184,8 +184,8 @@ function appRow(p: Person, acc: ReturnType<typeof appAccount>, type: string, pro
 }
 
 for (const p of people) {
-  const climbs = ["member", "bono", "occasional"].includes(p.archetype);
-  if (climbs || p.archetype === "prospect_app") {
+  const surfs = ["member", "bono", "occasional"].includes(p.archetype);
+  if (surfs || p.archetype === "prospect_app") {
     const accs = [appAccount(p, p.email, atHour(p.start, p.prefHour))];
     // second account opened part-way through the person's activity (never after it, never after the export date)
     if (p.email2) accs.push(appAccount(p, p.email2, atHour(randDate(p.start, new Date(Math.min(p.end.getTime(), END.getTime() - DAY))), p.prefHour)));
@@ -200,16 +200,16 @@ for (const p of people) {
       const visits = p.start.getTime() === p.end.getTime() ? 1 : int(1, 6);
       for (let v = 0; v < visits && d <= END; v++) {
         if (revokeAt && d > revokeAt && optIn) { optIn = false; inj("consent_revoked_later"); }
-        appRow(p, accAt(d), "day_pass", "Entrada de día", d, 13, optIn);
-        if (p.hasCard && chance(0.6)) push("cafe", cafeRow(p, d, "Alquiler pies de gato", "rental", 4), p.pid);
+        appRow(p, accAt(d), "single_lesson", "Clase suelta (2h, tabla y neopreno incluidos)", d, 35, optIn);
+        if (p.hasCard && chance(0.6)) push("shop", shopRow(p, d, pick(["Alquiler tabla 2h", "Alquiler tabla + neopreno 2h"]), "rental", pick([15, 20])), p.pid);
         d = nextVisit(d, p, int(10, 70));
       }
     } else if (p.archetype === "bono") {
       let left = 0;
       while (d <= p.end && d <= END) {
         if (revokeAt && d > revokeAt && optIn) { optIn = false; inj("consent_revoked_later"); }
-        if (left === 0) { appRow(p, accAt(d), "bono10_purchase", "Bono 10 sesiones", new Date(d.getTime() - 60000 * 5), 110, optIn); left = 10; }
-        appRow(p, accAt(d), "checkin", "bono10", d, 0, optIn); left--;
+        if (left === 0) { appRow(p, accAt(d), "bono10_purchase", "Bono 10 clases", new Date(d.getTime() - 60000 * 5), 250, optIn); left = 10; }
+        appRow(p, accAt(d), "lesson", "bono10", d, 0, optIn); left--;
         d = nextVisit(d, p, int(6, 16));
       }
     } else { // member
@@ -217,31 +217,32 @@ for (const p of people) {
       while (d <= p.end && d <= END) {
         if (revokeAt && d > revokeAt && optIn) { optIn = false; inj("consent_revoked_later"); }
         const m = d.getFullYear() * 12 + d.getMonth();
-        if (m !== month) { appRow(p, accAt(d), "membership_month", "Cuota mensual", new Date(d.getTime() - 60000 * 3), 55, optIn); month = m; }
-        appRow(p, accAt(d), "checkin", "membership", d, 0, optIn);
+        if (m !== month) { appRow(p, accAt(d), "surf_club_month", "Surf Club (cuota mensual)", new Date(d.getTime() - 60000 * 3), 79, optIn); month = m; }
+        appRow(p, accAt(d), "lesson", "surf_club", d, 0, optIn);
         d = nextVisit(d, p, int(4, 10));
       }
-      if (chance(0.3)) appRow(p, accs[0], "shop_order", pick(["Pies de gato Ocun", "Magnesio 300g", "Cepillo de presas", "Camiseta Bloque"]), randDate(p.start, p.end), pick([95, 9, 12, 25]), optIn);
+      if (chance(0.3)) appRow(p, accs[0], "shop_order", pick(["Tabla softboard 7'", "Neopreno 4/3", "Leash 7'", "Sudadera Marea"]), randDate(p.start, p.end), pick([189, 159, 25, 45]), optIn);
     }
-    // café while climbing
+    // beach hut (rental, shop and bar) around their sessions
     if (p.hasCard) {
       const tickets = int(2, p.archetype === "member" ? 25 : 10);
       for (let t = 0; t < tickets; t++) {
         const at = atHour(randDate(p.start, p.end), p.prefHour + 1);
-        const [item, cat, amt] = pick([["Café con leche", "coffee", 1.8], ["Cortado", "coffee", 1.6], ["Bocadillo", "food", 4.5], ["Tostada", "food", 3], ["Magnesio 300g", "gear", 9], ["Pies de gato", "gear", 109], ["Batido proteína", "food", 3.5]] as const);
-        push("cafe", cafeRow(p, at, item, cat, amt), p.pid);
+        const [item, cat, amt] = pick([["Café con leche", "drinks", 1.8], ["Caña", "drinks", 2.5], ["Bocadillo", "food", 4.5], ["Açaí bowl", "food", 6.5], ["Cera", "gear", 4], ["Leash", "gear", 25], ["Alquiler tabla 2h", "rental", 15]] as const);
+        push("shop", shopRow(p, at, item, cat, amt), p.pid);
       }
     }
   }
-  if (p.archetype === "cafe_only") {
+  if (p.archetype === "shop_only") {
     for (let t = 0, k = int(3, 30); t < k; t++) {
       const at = atHour(randDate(p.start, END), pick([8, 9, 11, 17]));
-      push("cafe", cafeRow(p, at, pick(["Café con leche", "Cortado", "Tostada", "Té"]), pick(["coffee", "coffee", "food"]), pick([1.6, 1.8, 3, 1.5])), p.pid);
+      const [item, cat, amt] = pick([["Café con leche", "drinks", 1.8], ["Caña", "drinks", 2.5], ["Bocadillo", "food", 4.5], ["Açaí bowl", "food", 6.5]] as const);
+      push("shop", shopRow(p, at, item, cat, amt), p.pid);
     }
   }
 }
 
-function cafeRow(p: Person, at: Date, item: string, category: string, amount: number): Row {
+function shopRow(p: Person, at: Date, item: string, category: string, amount: number): Row {
   return { ticket_id: `T${ticket += int(1, 13)}`, card_number: p.card ?? "", holder_name: chance(0.5) ? `${strip(p.first).toUpperCase()} ${p.last1[0]}.` : "",
     card_phone: p.cardRegistered ? phoneFmt(p.phone) : "", sold_at: dmyTime(at), item, category, amount_eur: amount.toFixed(2).replace(".", ",") };
 }
@@ -257,33 +258,34 @@ function courseRow(p: Person, form: string, course: string, price: number, at: D
   push("courses", r, p.pid);
   return r;
 }
-const COURSES = [["Iniciación al boulder (4 sesiones)", 45], ["Técnica de pies", 60], ["Entrenamiento de fuerza para escalada", 120], ["Lectura de bloques", 35]] as const;
-for (const p of courseClimbers) {
+const COURSES = [["Curso de iniciación (5 días)", 140], ["Perfeccionamiento: lectura de olas", 90], ["Surf camp fin de semana", 220], ["Surfskate para surfistas", 40]] as const;
+for (const p of courseSurfers) {
   const [c, price] = pick(COURSES);
   const r = courseRow(p, "course", c, price, randDate(p.start, p.end));
   if (gmailVariants.includes(p)) {
     const [local] = p.email.split("@");
-    r.email = chance(0.5) && local.length > 3 ? `${local.slice(0, 2)}.${local.slice(2).replace(/\./g, "")}@gmail.com` : `${local}+bloque@gmail.com`;
+    r.email = chance(0.5) && local.length > 3 ? `${local.slice(0, 2)}.${local.slice(2).replace(/\./g, "")}@gmail.com` : `${local}+marea@gmail.com`;
     if (r.email === p.email) r.email = `${local}+cursos@gmail.com`;
     r.mobile = ""; inj("gmail_dot_or_plus_variant_rows");
   }
 }
-for (const p of gmailVariants) if (!courseClimbers.includes(p)) {
+for (const p of gmailVariants) if (!courseSurfers.includes(p)) {
   const [local] = p.email.split("@");
-  courseRow(p, "course", COURSES[0][0], 45, randDate(p.start, p.end), { email: `${local}+bloque@gmail.com`, mobile: "" }); inj("gmail_dot_or_plus_variant_rows");
+  courseRow(p, "course", COURSES[0][0], COURSES[0][1], randDate(p.start, p.end), { email: `${local}+marea@gmail.com`, mobile: "" }); inj("gmail_dot_or_plus_variant_rows");
 }
 for (const p of reviewCases) {
   const alt = reviewAlt.get(p.pid)!;
-  courseRow(p, "course", pick(COURSES)[0], 60, randDate(p.start, p.end), { email: alt.email, mobile: phoneFmt(alt.phone) });
+  const [rc, rp] = pick(COURSES);
+  courseRow(p, "course", rc, rp, randDate(p.start, p.end), { email: alt.email, mobile: phoneFmt(alt.phone) });
   inj("course_with_work_email_and_new_phone_rows");
 }
 for (const p of people.filter(x => x.archetype === "course_only")) {
   const at = randDate(START, new Date(END.getTime() - 15 * DAY));
-  courseRow(p, "course", COURSES[0][0], 45, at);
-  if (chance(0.3)) courseRow(p, "course", pick(COURSES)[0], 60, new Date(at.getTime() + int(30, 120) * DAY));
+  courseRow(p, "course", COURSES[0][0], COURSES[0][1], at);
+  if (chance(0.3)) { const [c2, p2] = pick(COURSES); courseRow(p, "course", c2, p2, new Date(at.getTime() + int(30, 120) * DAY)); }
 }
 for (const p of people.filter(x => x.archetype === "prospect_web")) courseRow(p, "trial_request", "Clase de prueba gratuita", 0, randDate(START, END), { level: "" });
-for (const p of people.filter(x => x.archetype === "parent")) courseRow(p, "birthday_party", "Cumpleaños infantil (10 niños)", 180, randDate(START, END), { level: "" });
+for (const p of people.filter(x => x.archetype === "parent")) courseRow(p, "birthday_party", "Cumpleaños surfero en la playa (10 niños)", 220, randDate(START, END), { level: "" });
 
 // course rows with empty email (phone still there) -> pass 2
 shuffle(courses.map((r, i) => i).filter(i => courses[i].email && courses[i].mobile && !reviewCases.some(p => truth.find(t => t.source === "courses" && t.row === i + 1)?.person === p.pid)))
@@ -297,17 +299,17 @@ shuffle(courses.map((r, i) => i).filter(i => courses[i].email && courses[i].mobi
 // consent collected long ago and never confirmed: early-2025 course signups with consent (natural, counted later in the app)
 
 // exact duplicate rows (same export line twice)
-function dup(src: "cafe" | "courses", k: number) {
-  const arr = src === "cafe" ? cafe : courses;
+function dup(src: "shop" | "courses", k: number) {
+  const arr = src === "shop" ? shop : courses;
   for (const i of shuffle(arr.map((_, j) => j)).slice(0, k)) {
     const pid = truth.find(t => t.source === src && t.row === i + 1)!.person;
     push(src, { ...arr[i] }, pid); inj(`${src}_exact_duplicate_rows`);
   }
 }
-dup("cafe", 12); dup("courses", 6);
+dup("shop", 12); dup("courses", 6);
 
 // ---------- sort rows chronologically like a real export, keep truth aligned ----------
-function sortSource(src: "app" | "cafe" | "courses", arr: Row[], key: (r: Row) => string) {
+function sortSource(src: "app" | "shop" | "courses", arr: Row[], key: (r: Row) => string) {
   const idx = arr.map((r, i) => ({ r, pid: truth.find(t => t.source === src && t.row === i + 1)!.person })).sort((a, b) => key(a.r).localeCompare(key(b.r)));
   arr.length = 0; idx.forEach(x => arr.push(x.r));
   const rest = truth.filter(t => t.source !== src); truth.length = 0; truth.push(...rest);
@@ -315,7 +317,7 @@ function sortSource(src: "app" | "cafe" | "courses", arr: Row[], key: (r: Row) =
 }
 const dmyKey = (s: string) => { const [d, m, y] = s.slice(0, 10).split("/"); return `${y}-${m}-${d}${s.slice(10)}`; };
 sortSource("app", app, r => r.event_at);
-sortSource("cafe", cafe, r => dmyKey(r.sold_at) + r.ticket_id);
+sortSource("shop", shop, r => dmyKey(r.sold_at) + r.ticket_id);
 sortSource("courses", courses, r => dmyKey(r.signed_up_on) + r.signup_id);
 
 // ---------- write ----------
@@ -327,13 +329,13 @@ function csv(rows: Row[]): string {
 const out = join(process.cwd(), "data");
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, "app_events.csv"), csv(app));
-writeFileSync(join(out, "cafe_tickets.csv"), csv(cafe));
+writeFileSync(join(out, "shop_tickets.csv"), csv(shop));
 writeFileSync(join(out, "course_signups.csv"), csv(courses));
 
 const inSources = new Set(truth.map(t => t.person));
 const summary = {
   generated_with_seed: 20261215,
-  rows: { app: app.length, cafe: cafe.length, courses: courses.length, total: app.length + cafe.length + courses.length },
+  rows: { app: app.length, shop: shop.length, courses: courses.length, total: app.length + shop.length + courses.length },
   true_people_in_sources: inSources.size,
   people_in_more_than_one_source: [...inSources].filter(pid => new Set(truth.filter(t => t.person === pid).map(t => t.source)).size > 1).length,
   defects_people: {
@@ -341,13 +343,13 @@ const summary = {
     family_members_sharing_a_phone_pairs: householdPairs.length,
     course_with_work_email_and_new_phone: reviewCases.length,
     gmail_dot_or_plus_variant: gmailVariants.length,
-    unregistered_cafe_card: people.filter(p => p.defects.includes("unregistered_cafe_card")).length,
-    unregistered_cafe_card_who_also_climb: anonCard.length,
+    unregistered_shop_card: people.filter(p => p.defects.includes("unregistered_shop_card")).length,
+    unregistered_shop_card_who_also_surf: anonCard.length,
     email_case_or_spaces_in_app: caseSpace.size,
     consent_revoked_later: injected["consent_revoked_later"] ?? 0,
   },
   defects_rows: injected,
-  date_formats: { app: "yyyy-mm-dd hh:mm", cafe: "dd/mm/yyyy hh:mm", courses: "dd/mm/yyyy" },
+  date_formats: { app: "yyyy-mm-dd hh:mm", shop: "dd/mm/yyyy hh:mm", courses: "dd/mm/yyyy" },
   phone_formats: ["+34 612 345 678", "612345678", "0034612345678", "612-34-56-78", "(+34) 612 34 56 78", "612 345 678"],
 };
 writeFileSync(join(out, "ground_truth.json"), JSON.stringify({ summary, people: people.filter(p => inSources.has(p.pid)).map(p => ({ pid: p.pid, name: fullName(p), archetype: p.archetype, defects: p.defects })), rows: truth }, null, 1));

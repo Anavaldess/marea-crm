@@ -26,7 +26,7 @@ export function parseCsv(text: string): Record<string, string>[] {
 
 export const SOURCES = {
   app: { table: "source_app", file: "app_events.csv" },
-  cafe: { table: "source_cafe", file: "cafe_tickets.csv" },
+  shop: { table: "source_shop", file: "shop_tickets.csv" },
   courses: { table: "source_courses", file: "course_signups.csv" },
 } as const;
 

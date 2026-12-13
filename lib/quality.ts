@@ -26,10 +26,10 @@ from contact_profile`,
   {
     key: "duplicates",
     label: "Duplicate customer records found and merged",
-    why: "What the CRM bought us on day one: each system counts its own 'customers' (app accounts, café cards, form sign-ups); these are the records that turned out to be someone we already had.",
+    why: "What the CRM bought us on day one: each system counts its own 'customers' (booking-app accounts, beach-hut loyalty cards, form sign-ups); these are the records that turned out to be someone we already had.",
     sql: `with naive as (
   select (select count(distinct app_user_id) from source_app)
-       + (select count(distinct card_number) from source_cafe where trim(card_number) <> '')
+       + (select count(distinct card_number) from source_shop where trim(card_number) <> '')
        + (select count(distinct signup_id) from source_courses) as records
 )
 select naive.records - (select count(*) from contact where merged_into is null) as figure,

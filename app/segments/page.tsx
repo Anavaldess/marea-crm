@@ -19,7 +19,7 @@ export default async function Segments() {
         <Table head={["Segment", "Rule", "Audience", "Control", "Updated"]}>
           {segs.map((s, i) => (
             <tr key={s.segment_id}>
-              <td className="py-2 pr-3"><Link className="text-orange-700 underline font-medium" href={`/segments/${s.segment_id}`}>{s.name}</Link></td>
+              <td className="py-2 pr-3"><Link className="text-sky-700 underline font-medium" href={`/segments/${s.segment_id}`}>{s.name}</Link></td>
               <td className="py-2 pr-3 text-xs text-stone-600">{describe(s.definition as SegmentDef).join(" · ")}</td>
               <td className="py-2 pr-3 tabular-nums font-semibold">{fmtInt(counts[i].audience)}</td>
               <td className="py-2 pr-3 tabular-nums text-stone-500">{counts[i].control ? fmtInt(counts[i].control) : "—"}</td>

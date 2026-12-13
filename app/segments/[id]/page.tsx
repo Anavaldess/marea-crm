@@ -35,14 +35,14 @@ export default async function SegmentPage({ params }: PageProps<"/segments/[id]"
         </Card>
       </div>
       <Card title={<>Preview <span className="text-stone-400 font-normal">· first {rows.length}</span></>}>
-        <Table head={["ID", "Name", "Stage", "Days since purchase", "Visits", "12m spend", "Bono left", "Usual day", "Group"]}>
+        <Table head={["ID", "Name", "Stage", "Days since purchase", "Lessons", "12m spend", "Bono left", "Usual day", "Group"]}>
           {rows.map((r) => (
             <tr key={r.contact_id}>
-              <td className="py-1.5 pr-3"><Link className="text-orange-700 underline" href={`/contacts/${r.contact_id}`}>{r.contact_id}</Link></td>
+              <td className="py-1.5 pr-3"><Link className="text-sky-700 underline" href={`/contacts/${r.contact_id}`}>{r.contact_id}</Link></td>
               <td className="py-1.5 pr-3">{r.first_name} {r.last_name}</td>
               <td className="py-1.5 pr-3"><Stage stage={r.lifecycle_stage} /></td>
               <td className="py-1.5 pr-3 tabular-nums">{r.days_since_last_purchase ?? "—"}</td>
-              <td className="py-1.5 pr-3 tabular-nums">{r.visits_total}</td>
+              <td className="py-1.5 pr-3 tabular-nums">{r.lessons_total}</td>
               <td className="py-1.5 pr-3 tabular-nums">{fmtEur(r.spend_12m)}</td>
               <td className="py-1.5 pr-3 tabular-nums">{r.bono_sessions_left}</td>
               <td className="py-1.5 pr-3">{r.preferred_isodow ? DAYS[r.preferred_isodow] : "—"}</td>

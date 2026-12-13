@@ -12,7 +12,7 @@ const METHOD: Record<string, string> = {
   phone_exact: "Pass 2 · same phone, no email",
   card_exact: "Pass 2 · same loyalty card",
 };
-const SRC: Record<string, string> = { app: "Climbing app", cafe: "Café till", courses: "Web forms" };
+const SRC: Record<string, string> = { app: "Booking app", shop: "Beach hut till", courses: "Web forms" };
 
 export default async function ContactPage({ params }: PageProps<"/contacts/[id]">) {
   const { id: raw } = await params;
@@ -32,7 +32,7 @@ export default async function ContactPage({ params }: PageProps<"/contacts/[id]"
         <Card>
           <p>
             This identifier is kept on purpose so that anything that still points at it resolves. It now points at{" "}
-            <Link className="text-orange-700 underline" href={`/contacts/${c.merged_into}`}>contact #{c.merged_into}</Link>.
+            <Link className="text-sky-700 underline" href={`/contacts/${c.merged_into}`}>contact #{c.merged_into}</Link>.
           </p>
           {m && <p className="text-sm text-stone-600 mt-2">Merged in pass {m.match_pass}: {m.reason} (shared value {m.shared_value}) on {fmtDateTime(m.merged_at)}.</p>}
         </Card>
@@ -49,7 +49,7 @@ export default async function ContactPage({ params }: PageProps<"/contacts/[id]"
                f.card_number as raw_card, coalesce(a.event_at, f.sold_at, s.signed_up_on) as raw_date
         from contact_source_link l
         left join source_app a on l.source_name = 'app' and a.raw_id = l.source_row_id
-        left join source_cafe f on l.source_name = 'cafe' and f.raw_id = l.source_row_id
+        left join source_shop f on l.source_name = 'shop' and f.raw_id = l.source_row_id
         left join source_courses s on l.source_name = 'courses' and s.raw_id = l.source_row_id
         where l.contact_id = ${id} order by l.source_name, l.source_row_id`,
     sql`select * from interaction where contact_id = ${id} order by occurred_at desc`,
@@ -96,7 +96,7 @@ export default async function ContactPage({ params }: PageProps<"/contacts/[id]"
             <dt className="text-stone-500">Phone</dt><dd>{p.phone_norm ?? "—"}</dd>
             <dt className="text-stone-500">Born</dt><dd>{p.birth_date ? fmtDate(p.birth_date) : "—"}</dd>
             <dt className="text-stone-500">City</dt><dd>{p.city ?? "—"}</dd>
-            <dt className="text-stone-500">Level</dt><dd>{p.climbing_level ?? "—"}</dd>
+            <dt className="text-stone-500">Level</dt><dd>{p.surf_level ?? "—"}</dd>
             <dt className="text-stone-500">Consent</dt>
             <dd className="space-x-1">
               <Consent channel="email" granted={p.consent_email} reachable={p.reachable_email} />
@@ -112,18 +112,18 @@ export default async function ContactPage({ params }: PageProps<"/contacts/[id]"
           <p className="text-xs text-stone-500 -mt-2 mb-3">Computed from the interactions below. Nobody types these in.</p>
           <dl className="text-sm grid grid-cols-2 md:grid-cols-4 gap-3">
             {[
-              ["Climbing visits", fmtInt(p.visits_total)],
-              ["Visits, last 90 days", fmtInt(p.visits_90d)],
-              ["First visit", fmtDate(p.first_visit)],
-              ["Last visit", fmtDate(p.last_visit)],
+              ["Surf lessons", fmtInt(p.lessons_total)],
+              ["Lessons, last 90 days", fmtInt(p.lessons_90d)],
+              ["First lesson", fmtDate(p.first_lesson)],
+              ["Last lesson", fmtDate(p.last_lesson)],
               ["Days since last purchase", p.days_since_last_purchase ?? "—"],
               ["Spend, 12 months", fmtEur(p.spend_12m)],
               ["Spend, all time", fmtEur(p.spend_total)],
               ["Value decile", p.value_decile === 1 ? "Top 10%" : p.value_decile],
-              ["Bono sessions left", p.bono_buyer ? p.bono_sessions_left : "no bono"],
-              ["Active member", p.is_member ? "yes" : "no"],
-              ["Usually climbs", p.preferred_isodow ? `${DAYS[p.preferred_isodow]} ${p.preferred_time ?? ""}` : "—"],
-              ["Café purchases", fmtInt(p.cafe_purchases)],
+              ["Bono lessons left", p.bono_buyer ? p.bono_sessions_left : "no bono"],
+              ["Surf Club member", p.is_member ? "yes" : "no"],
+              ["Usually surfs", p.preferred_isodow ? `${DAYS[p.preferred_isodow]} ${p.preferred_time ?? ""}` : "—"],
+              ["Bar purchases", fmtInt(p.bar_purchases)],
             ].map(([k, v]) => (
               <div key={k as string}><dt className="text-xs text-stone-500">{k}</dt><dd className="font-medium tabular-nums">{v}</dd></div>
             ))}

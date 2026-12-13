@@ -6,7 +6,7 @@
  *
  *   Pass 1  Exact match on normalised email ......................... high   -> link automatically
  *   Pass 2  No usable email: exact match on normalised phone,
- *           or on the café loyalty card number ...................... high   -> link automatically
+ *           or on the beach-hut loyalty card number ................. high   -> link automatically
  *   Pass 3  Same phone on two contacts with different emails ......... medium -> merge, and FLAG for review
  *   Pass 4  Same first name + first surname + same birth date,
  *           no email/phone/card in common ........................... low    -> NOT merged, queued for review
@@ -21,7 +21,7 @@ import type { Sql } from "./db";
 import type { TransactionSql } from "postgres";
 import { normEmail, normPhone, normCard, normDate, normAmount, normBool, displayName, nameKey } from "./normalize";
 
-type Src = "app" | "cafe" | "courses";
+type Src = "app" | "shop" | "courses";
 interface Rec {
   source: Src; rawId: number; key: string;
   email: string | null; phone: string | null; card: string | null; appUser: string | null;
@@ -60,7 +60,7 @@ function toRecords(src: Src, rows: Record<string, string>[], nulls: Record<strin
       if (optIn != null && prevOptIn.get(r.app_user_id) !== optIn) consents.push({ channel: "email", granted: optIn });
       if (optIn != null) prevOptIn.set(r.app_user_id, optIn);
       const t = r.event_type;
-      const category = t === "shop_order" ? "gear" : t === "account_created" ? "signup" : "climbing";
+      const category = t === "shop_order" ? "gear" : t === "account_created" ? "signup" : "surfing";
       rec = {
         source: src, rawId: Number(r.raw_id), key: r.app_event_id,
         email: normEmail(r.email), phone: normPhone(r.phone), card: null, appUser: r.app_user_id?.trim() || null,
@@ -69,13 +69,13 @@ function toRecords(src: Src, rows: Record<string, string>[], nulls: Record<strin
         interaction: { type: t, category, detail: r.product || null, amount: normAmount(r.price_eur), channel: "app" },
         consents,
       };
-    } else if (src === "cafe") {
+    } else if (src === "shop") {
       rec = {
         source: src, rawId: Number(r.raw_id), key: r.ticket_id,
         email: null, phone: normPhone(r.card_phone), card: normCard(r.card_number), appUser: null,
         name: null, nameKey: null, birth: null, city: null,   // holder_name is a barista's abbreviation ("MARIA L."): not used
         at: normDate(r.sold_at),
-        interaction: { type: "cafe_purchase", category: r.category, detail: r.item, amount: normAmount(r.amount_eur), channel: "cafe" },
+        interaction: { type: "shop_purchase", category: r.category, detail: r.item, amount: normAmount(r.amount_eur), channel: "shop" },
         consents: [],
       };
     } else {
@@ -96,11 +96,11 @@ function toRecords(src: Src, rows: Record<string, string>[], nulls: Record<strin
         consents,
       };
     }
-    if (src !== "cafe" && !rec.email) bump(`${src}.email`);
+    if (src !== "shop" && !rec.email) bump(`${src}.email`);
     if (!rec.phone) bump(`${src}.phone`);
-    if (src !== "cafe" && !rec.name) bump(`${src}.name`);
+    if (src !== "shop" && !rec.name) bump(`${src}.name`);
     if (!rec.at) bump(`${src}.date`);
-    if (src === "cafe" && !rec.card) bump(`cafe.card`);
+    if (src === "shop" && !rec.card) bump(`shop.card`);
     return rec;
   });
 }
@@ -117,7 +117,7 @@ export async function runResolution(sql: Sql): Promise<ResolutionCounts> {
       order by s.raw_id`;
     const recs: Rec[] = [
       ...toRecords("app", (await unresolved("source_app", "app")) as unknown as Record<string, string>[], nulls),
-      ...toRecords("cafe", (await unresolved("source_cafe", "cafe")) as unknown as Record<string, string>[], nulls),
+      ...toRecords("shop", (await unresolved("source_shop", "shop")) as unknown as Record<string, string>[], nulls),
       ...toRecords("courses", (await unresolved("source_courses", "courses")) as unknown as Record<string, string>[], nulls),
     ];
     // chronological order, so the first appearance of a person mints their id
@@ -171,7 +171,7 @@ export async function runResolution(sql: Sql): Promise<ResolutionCounts> {
       p1rows++;
     }
 
-    // ---- PASS 2: no email -> exact phone, else exact café card
+    // ---- PASS 2: no email -> exact phone, else exact beach-hut card
     let p2phone = 0, p2card = 0;
     const leftovers: Rec[] = [];
     for (const r of recs) {
@@ -285,12 +285,12 @@ export async function runResolution(sql: Sql): Promise<ResolutionCounts> {
 
     // derived fields on the golden record
     await tx`
-      update contact c set climbing_level = x.level
+      update contact c set surf_level = x.level
       from (select distinct on (l.contact_id) l.contact_id, s.level
             from contact_source_link l join source_courses s on l.source_name = 'courses' and l.source_row_id = s.raw_id
             where coalesce(trim(s.level), '') <> ''
             order by l.contact_id, to_date(s.signed_up_on, 'DD/MM/YYYY') desc) x
-      where c.contact_id = x.contact_id and c.climbing_level is distinct from x.level`;
+      where c.contact_id = x.contact_id and c.surf_level is distinct from x.level`;
     await tx`update contact c set lifecycle_stage = p.lifecycle_stage from contact_profile p
              where p.contact_id = c.contact_id and c.lifecycle_stage <> p.lifecycle_stage`;
 
@@ -331,7 +331,7 @@ export async function mergeContacts(tx: Sql | TransactionSql, survivor: number, 
              first_name = coalesce(s.first_name, l.first_name), last_name = coalesce(s.last_name, l.last_name),
              name_key = coalesce(s.name_key, l.name_key), birth_date = coalesce(s.birth_date, l.birth_date),
              city = coalesce(s.city, l.city), phone_norm = coalesce(s.phone_norm, l.phone_norm), email_norm = coalesce(s.email_norm, l.email_norm),
-             climbing_level = coalesce(s.climbing_level, l.climbing_level)
+             surf_level = coalesce(s.surf_level, l.surf_level)
            from contact l where s.contact_id = ${survivor} and l.contact_id = ${loser}`;
   await tx`insert into contact_merge (survivor_id, loser_id, match_pass, reason, shared_value, run_id)
            values (${survivor}, ${loser}, ${pass}, ${reason}, ${shared}, ${runId})`;

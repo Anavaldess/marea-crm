@@ -21,7 +21,7 @@ async function run(formData: FormData) {
 export default async function Admin() {
   const sql = db();
   const [src, runs] = await Promise.all([
-    sql`select 'app' as source, count(*)::int as n from source_app union all select 'cafe', count(*)::int from source_cafe union all select 'courses', count(*)::int from source_courses`,
+    sql`select 'app' as source, count(*)::int as n from source_app union all select 'shop', count(*)::int from source_shop union all select 'courses', count(*)::int from source_courses`,
     sql`select * from resolution_run order by run_id desc limit 10`,
   ]);
   return (
@@ -34,7 +34,7 @@ export default async function Admin() {
         <form action={run} className="flex flex-wrap gap-2 items-center">
           <input name="token" type="password" placeholder="Admin token" className="border border-stone-300 rounded px-2 py-1.5 bg-white" required />
           <button name="action" value="load" className="rounded bg-stone-900 text-white px-3 py-1.5 text-sm">1 · Load CSVs</button>
-          <button name="action" value="resolve" className="rounded bg-orange-600 text-white px-3 py-1.5 text-sm">2 · Run identity resolution</button>
+          <button name="action" value="resolve" className="rounded bg-sky-700 text-white px-3 py-1.5 text-sm">2 · Run identity resolution</button>
         </form>
       </Card>
       <Card title="Resolution runs">

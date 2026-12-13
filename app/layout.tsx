@@ -7,7 +7,7 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Bloque CRM · single source of truth for a bouldering gym",
+  title: "Marea CRM · single source of truth for a surf school",
   description: "Student CRM project. All data is invented.",
 };
 
@@ -27,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <header className="border-b border-stone-200 bg-white">
           <div className="mx-auto max-w-6xl px-4 py-3 flex flex-wrap items-center gap-x-6 gap-y-2">
             <Link href="/" className="font-semibold tracking-tight">
-              <span className="inline-block rounded bg-orange-600 text-white px-1.5 mr-1.5">B</span>Bloque CRM
+              <span className="inline-block rounded bg-sky-700 text-white px-1.5 mr-1.5">M</span>Marea CRM
             </Link>
             <nav className="flex flex-wrap gap-4 text-sm text-stone-600">
               {NAV.map(([href, label]) => (
@@ -39,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="mx-auto w-full max-w-6xl px-4 py-6 flex-1">{children}</main>
         <footer className="border-t border-stone-200 text-xs text-stone-500">
           <div className="mx-auto max-w-6xl px-4 py-3">
-            Individual project · Build your own CRM. Bloque Boulder Club is fictional and every name, email and phone here is invented.
+            Individual project · Build your own CRM. Marea Surf School is fictional and every name, email and phone here is invented.
           </div>
         </footer>
       </body>

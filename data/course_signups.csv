@@ -1,185 +1,189 @@
 signup_id,full_name,email,mobile,birth_date,city,form,course,level,signed_up_on,price_eur,consent_newsletter,consent_whatsapp
-S3263,carmen cruz,ccruz@outlook.com,678 703 126,12/02/2004,,course,Iniciación al boulder (4 sesiones),intermediate,27/01/2025,45.00,no,no
-S3437,  Rubén  Calvo ,-,+34 685 393 051,19/05/2004,Madrid,trial_request,Clase de prueba gratuita,,28/01/2025,0.00,no,no
-S3460,Ainhoa Guerrero,ainhoaguerrero@yahoo.es,+34 623 389 830,11/08/2007,Leganés,trial_request,Clase de prueba gratuita,,31/01/2025,0.00,no,si
-S3257,jorge garrido,jorge.garrido@empresa-27.es,0034661579910,07/11/1994,Alcobendas,course,Iniciación al boulder (4 sesiones),beginner,16/02/2025,60.00,no,si
-S3293,Beatriz Molina Romero,beatriz.molina95@gmail.com,+34 699 932 691,22/10/1989,Alcobendas,course,Iniciación al boulder (4 sesiones),intermediate,18/02/2025,45.00,no,si
-S3226,Rodrigo Lozano,rodrigolozano+bloque@gmail.com,,21/10/1983,Las Rozas,course,Iniciación al boulder (4 sesiones),advanced,06/03/2025,45.00,si,si
-S3064,David Cortes Ruiz,,718-36-25-79,28/02/1985,Pozuelo de Alarcón,course,Técnica de pies,intermediate,08/03/2025,60.00,no,no
-S3281,Andrés Delgado,andresdelgado@gmail.com,761 506 030,22/09/1978,Móstoles,course,Iniciación al boulder (4 sesiones),advanced,13/03/2025,45.00,si,si
-S3054,Nicolas Nunez Lozano,nicolasnunez38@yahoo.es,664299382,28/05/1980,Rivas-Vaciamadrid,course,Entrenamiento de fuerza para escalada,intermediate,14/03/2025,120.00,si,no
-S3144,686711718,,686711718,19/05/1988,Alcobendas,course,Iniciación al boulder (4 sesiones),beginner,20/03/2025,45.00,si,si
-S3321,GONZALO MEDINA PEÑA,gonzalo.medina77@yahoo.es,0034621395457,08/05/1990,Pozuelo de Alarcón,course,Iniciación al boulder (4 sesiones),intermediate,20/03/2025,45.00,si,si
-S3457,Mario Muñoz,mariomunoz64@gmail.com,(+34) 721 57 18 00,23/06/1989,,trial_request,Clase de prueba gratuita,,27/03/2025,0.00,no,si
-S3028,Sofía Rodríguez,srodriguez@outlook.com,(+34) 650 68 76 45,04/07/1990,Alcobendas,course,Entrenamiento de fuerza para escalada,beginner,29/03/2025,120.00,si,no
-S3266,Carmen Cruz,ccruz@outlook.com,678-70-31-26,12/02/2004,Leganés,course,Iniciación al boulder (4 sesiones),intermediate,01/04/2025,60.00,no,no
-S3128,Hugo Martín,hmartin@gmail.com,670 221 806,19/02/1989,Madrid,course,Entrenamiento de fuerza para escalada,beginner,08/04/2025,120.00,no,no
-S3290,+34 662 824 044,ireneherrera58@icloud.com,+34 662 824 044,22/03/2008,Rivas-Vaciamadrid,course,Iniciación al boulder (4 sesiones),beginner,14/04/2025,45.00,si,si
-S3406,  Raúl  Delgado ,rauldelgado@hotmail.com,0034611878862,09/08/1999,,trial_request,Clase de prueba gratuita,,21/04/2025,0.00,no,no
-S3406,  Raúl  Delgado ,rauldelgado@hotmail.com,0034611878862,09/08/1999,,trial_request,Clase de prueba gratuita,,21/04/2025,0.00,no,no
-S3478,LAURA PÉREZ MARTÍN,lauraperez@icloud.com,647-84-93-35,16/09/1984,Madrid,birthday_party,Cumpleaños infantil (10 niños),,28/04/2025,180.00,no,si
-S3300,Sergio Gallego,sergiogallego25@gmail.com,699-92-90-82,11/03/1997,Leganés,course,Iniciación al boulder (4 sesiones),intermediate,29/04/2025,45.00,si,no
-S3357,Carmen Flores,carmen.flores@outlook.com,(+34) 659 77 79 51,01/09/1994,,course,Iniciación al boulder (4 sesiones),beginner,12/05/2025,45.00,si,no
-S3385,Silvia Lozano,silvia.lozano@outlook.com,641-96-94-23,10/11/2009,Alcorcón,course,Iniciación al boulder (4 sesiones),intermediate,22/05/2025,45.00,no,no
-S3045,Noelia Ruiz,noelia.ruiz@hotmail.com,638859989,20/08/1989,Alcorcón,course,Iniciación al boulder (4 sesiones),intermediate,23/05/2025,45.00,no,si
-S3068,Cristina Blanco,cristina.blanco@outlook.com,(+34) 649 47 50 61,12/06/2005,Madrid,course,Entrenamiento de fuerza para escalada,intermediate,29/05/2025,120.00,no,no
-S3474,Noelia Núñez,noelianunez@icloud.com,671-26-65-81,12/11/1991,Alcobendas,trial_request,Clase de prueba gratuita,,29/05/2025,0.00,si,si
-S3307,+34 637 881 960,carmen.vidal@icloud.com,+34 637 881 960,01/07/1976,Alcobendas,course,Iniciación al boulder (4 sesiones),intermediate,14/06/2025,45.00,si,no
-S3304,699929082,sergiogallego25@gmail.com,699929082,11/03/1997,Leganés,course,Iniciación al boulder (4 sesiones),intermediate,15/06/2025,60.00,si,si
-S3469,Sofía Vidal,sofiavidal20@gmail.com,(+34) 682 39 99 22,22/12/1980,Madrid,trial_request,Clase de prueba gratuita,,15/06/2025,0.00,si,no
-S3325,  Carmen  López ,carmenlopez@icloud.com,(+34) 631 60 66 26,21/11/1999,Las Rozas,course,Iniciación al boulder (4 sesiones),beginner,17/06/2025,45.00,si,no
-S3272,Natalia Serrano,,+34 790 471 473,26/12/1995,Móstoles,course,Iniciación al boulder (4 sesiones),intermediate,20/06/2025,45.00,no,no
-S3350,Daniel Molina,daniel.molina@hotmail.com,+34 785 373 232,09/09/1985,Alcorcón,course,Iniciación al boulder (4 sesiones),intermediate,22/06/2025,45.00,si,si
-S3476,Rubén Gutiérrez,ruben.gutierrez93@gmail.com,+34 656 672 674,25/06/1983,Alcobendas,birthday_party,Cumpleaños infantil (10 niños),,25/06/2025,180.00,si,no
-S3476,Rubén Gutiérrez,ruben.gutierrez93@gmail.com,+34 656 672 674,25/06/1983,Alcobendas,birthday_party,Cumpleaños infantil (10 niños),,25/06/2025,180.00,si,no
-S3375,laura rubio,lrubio@gmail.com,784 262 313,07/11/2007,Madrid,course,Iniciación al boulder (4 sesiones),advanced,08/07/2025,45.00,no,si
-S3405,Sofía Martínez,sofiamartinez16@hotmail.com,(+34) 638 37 60 43,23/09/1990,Getafe,trial_request,Clase de prueba gratuita,,26/07/2025,0.00,si,no
-S3073,Pablo Navarro,pablonavarro@hotmail.com,(+34) 771 62 99 03,11/03/2006,Alcobendas,course,Lectura de bloques,intermediate,28/07/2025,35.00,si,si
-S3115,Pablo Ramos,pabloramos69@yahoo.es,687 279 269,07/11/1982,Madrid,course,Iniciación al boulder (4 sesiones),beginner,28/07/2025,45.00,si,no
-S3390,Marta Martínez,marta.martinez@gmail.com,+34 668 931 064,21/01/1984,Madrid,course,Iniciación al boulder (4 sesiones),intermediate,28/07/2025,45.00,si,no
-S3498,Álvaro Ortiz,alvaro.ortiz@outlook.com,644-48-80-83,17/03/1988,,birthday_party,Cumpleaños infantil (10 niños),,01/08/2025,180.00,si,si
-S3359,Carmen Flores,carmen.flores@outlook.com,659 777 951,01/09/1994,Alcobendas,course,Técnica de pies,beginner,08/08/2025,60.00,si,si
-S3168,Pablo Lozano,pablolozano@icloud.com,0034663290915,05/07/1977,Madrid,course,Iniciación al boulder (4 sesiones),beginner,15/08/2025,45.00,si,no
-S3493,  Rubén  Márquez ,rubenmarquez1@yahoo.es,+34 749 102 650,28/05/1984,Pozuelo de Alarcón,birthday_party,Cumpleaños infantil (10 niños),,26/08/2025,180.00,si,no
-S3345,  Beatriz  Martínez ,,614566256,04/12/1979,Alcobendas,course,Iniciación al boulder (4 sesiones),advanced,01/09/2025,45.00,si,no
-S3516,Laura Moreno,laura.moreno@gmail.com,(+34) 679 31 50 74,03/04/1988,Getafe,birthday_party,Cumpleaños infantil (10 niños),,01/09/2025,180.00,si,no
-S3331,  Ana  Pérez ,ana.perez@gmail.com,642 434 013,26/07/1996,,course,Iniciación al boulder (4 sesiones),advanced,03/09/2025,45.00,no,no
-S3251,722-02-02-28,marta.dominguez@empresa-26.es,722-02-02-28,16/05/1997,Getafe,course,Lectura de bloques,intermediate,04/09/2025,60.00,si,no
-S3210,Diego Ruiz,diego.ruiz85@icloud.com,0034729565752,19/07/2005,Rivas-Vaciamadrid,course,Técnica de pies,beginner,10/09/2025,60.00,no,no
-S3237,Leire Castro,leirecastro74+bloque@gmail.com,,10/08/1989,Madrid,course,Iniciación al boulder (4 sesiones),beginner,11/09/2025,45.00,si,no
-S3368,María Gallego,mgallego@gmail.com,0034679828024,10/07/1998,Getafe,course,Iniciación al boulder (4 sesiones),advanced,12/09/2025,45.00,si,no
-S3311,Beatriz León,beatriz.leon@outlook.com,621-82-12-99,26/10/1988,Alcobendas,course,Iniciación al boulder (4 sesiones),beginner,19/09/2025,45.00,si,no
-S3252,Pablo Fernández,pablo.fernandez@empresa-29.es,741-12-94-15,20/10/1990,Móstoles,course,Entrenamiento de fuerza para escalada,intermediate,25/09/2025,60.00,no,si
-S3250,Patricia Prieto,patricia.prieto@empresa-10.es,630803487,27/10/1987,Pozuelo de Alarcón,course,Lectura de bloques,intermediate,29/09/2025,60.00,si,no
-S3450,Ainhoa Díaz,adiaz@gmail,689 989 451,04/02/2000,Rivas-Vaciamadrid,trial_request,Clase de prueba gratuita,,03/10/2025,0.00,si,no
-S3417,Nerea Garrido,nerea_garrido@icloud.com,698 127 681,02/08/1992,Madrid,trial_request,Clase de prueba gratuita,,06/10/2025,0.00,si,si
-S3160,Laura Guerrero,lauraguerrero44@gmail.com,0034633851498,27/02/1977,Rivas-Vaciamadrid,course,Iniciación al boulder (4 sesiones),beginner,12/10/2025,45.00,si,si
-S3160,Laura Guerrero,lauraguerrero44@gmail.com,0034633851498,27/02/1977,Rivas-Vaciamadrid,course,Iniciación al boulder (4 sesiones),beginner,12/10/2025,45.00,si,si
-S3274,790471473,,790471473,26/12/1995,Móstoles,course,Entrenamiento de fuerza para escalada,intermediate,16/10/2025,60.00,no,no
-S3087,javier santos,javier.santos@gmail.com,0034652914500,18/07/1975,Las Rozas,course,Entrenamiento de fuerza para escalada,intermediate,18/10/2025,120.00,si,si
-S3424,Raul Prieto Molina,raul.prieto@gmail.com,643-00-01-21,22/03/2007,Madrid,trial_request,Clase de prueba gratuita,,19/10/2025,0.00,si,si
-S3424,Raul Prieto Molina,raul.prieto@gmail.com,643-00-01-21,22/03/2007,Madrid,trial_request,Clase de prueba gratuita,,19/10/2025,0.00,si,si
-S3482,HÉCTOR SANTOS RUBIO,hectorsantos@gmail.com,0034680028498,20/07/1979,Alcobendas,birthday_party,Cumpleaños infantil (10 niños),,19/10/2025,180.00,no,si
-S3501,Rodrigo Sanz Hernandez,rodrigo.sanz99@gmail.com,665 439 065,16/11/1984,Madrid,birthday_party,Cumpleaños infantil (10 niños),,25/10/2025,180.00,no,si
-S3282,SOFÍA LEÓN VÁZQUEZ,sofia_leon@gmail.com,+34 667 494 639,22/04/1998,,course,Iniciación al boulder (4 sesiones),intermediate,26/10/2025,45.00,no,no
-S3271,MARCOS MEDINA GONZÁLEZ,marcosmedina98@icloud.com,0034681064597,19/03/2001,Las Rozas,course,Iniciación al boulder (4 sesiones),intermediate,31/10/2025,45.00,si,no
-S3185,Alba Sanz,ALBASANZ@GMAIL.COM,+34 757 394 333,08/07/2007,Móstoles,course,Entrenamiento de fuerza para escalada,intermediate,03/11/2025,120.00,si,no
-S3313,Beatriz Leon Prieto,beatriz.leon@outlook.com,+34 621 821 299,26/10/1988,Alcobendas,course,Técnica de pies,beginner,04/11/2025,60.00,si,si
-S3379,LAURA RUBIO MORALES,lrubio@gmail.com,784 262 313,07/11/2007,Madrid,course,Iniciación al boulder (4 sesiones),advanced,04/11/2025,60.00,no,no
-S3107,Lorena Cruz,lorenacruz94@gmail.com,660 140 025,02/04/2002,Móstoles,course,Técnica de pies,intermediate,12/11/2025,60.00,no,no
-S3421,Iván Herrera,ivan.herrera79@gmail.com,0034688901859,11/08/1980,Pozuelo de Alarcón,trial_request,Clase de prueba gratuita,,16/11/2025,0.00,si,no
-S3421,Iván Herrera,ivan.herrera79@gmail.com,0034688901859,11/08/1980,Pozuelo de Alarcón,trial_request,Clase de prueba gratuita,,16/11/2025,0.00,si,no
-S3118,Lucas Méndez,lmendez@outlook.com,0034780307622,20/04/1978,,course,Entrenamiento de fuerza para escalada,intermediate,17/11/2025,120.00,si,no
-S3326,Lorena Gómez,lorena.gomez85@icloud.com,0034643746698,19/08/1998,Getafe,course,Iniciación al boulder (4 sesiones),intermediate,24/11/2025,45.00,si,no
-S3384,David Lopez Vidal,,638086548,23/06/2003,Móstoles,course,Iniciación al boulder (4 sesiones),intermediate,24/11/2025,45.00,si,no
-S3102,Javier Pérez,javier_perez@gmail.com,694-76-53-88,14/12/1979,Alcobendas,course,Técnica de pies,beginner,25/11/2025,60.00,si,no
-S3466,Samuel Jiménez,,757-62-05-64,18/09/1976,Pozuelo de Alarcón,trial_request,Clase de prueba gratuita,,30/11/2025,0.00,si,no
-S3110,Paula Martínez,paulamartinez@hotmail.com,732329211,14/07/2008,Getafe,course,Entrenamiento de fuerza para escalada,beginner,01/12/2025,120.00,si,no
-S3486,Jorge Marquez Calvo,jorgemarquez68 @ outlook.com,697489128,08/04/1983,Alcobendas,birthday_party,Cumpleaños infantil (10 niños),,12/12/2025,180.00,si,no
-S3202,Marcos Castro,mcastro+bloque@gmail.com,,11/04/2005,Las Rozas,course,Técnica de pies,advanced,15/12/2025,60.00,si,si
-S3289,Íñigo García,igarcia@icloud.com,0034676534328,11/08/1988,Getafe,course,Iniciación al boulder (4 sesiones),beginner,15/12/2025,45.00,si,no
-S3413,Hugo Cano,hugo.cano@gmail.com,621593760,24/08/1984,Madrid,trial_request,Clase de prueba gratuita,,17/12/2025,0.00,no,si
-S3462,Andres Gil Fernandez,andres.gil96@outlook.com,+34 648 690 998,27/05/1998,Madrid,trial_request,Clase de prueba gratuita,,17/12/2025,0.00,si,no
-S3299,Íñigo Suárez,inigo.suarez@gmail.com,(+34) 657 20 33 96,08/04/1985,Madrid,course,Iniciación al boulder (4 sesiones),advanced,22/12/2025,45.00,si,si
-S3337,Nicolas Ruiz Leon,nicolas.ruiz@outlook.com,(+34) 689 54 56 74,13/04/1993,Móstoles,course,Iniciación al boulder (4 sesiones),advanced,22/12/2025,45.00,si,si
-S3269,Nerea Díaz,nerea_diaz@yahoo.es,(+34) 792 44 96 36,04/06/1992,Rivas-Vaciamadrid,course,Iniciación al boulder (4 sesiones),intermediate,31/12/2025,45.00,no,no
-S3078,diego márquez,diego.marquez85@yahoo.es,644-54-31-44,24/10/1981,Leganés,course,Técnica de pies,intermediate,06/01/2026,60.00,no,si
-S3181,Cristina Guerrero,cristina_guerrero@gmail.com,(+34) 624 78 78 15,19/10/1994,Alcobendas,course,Técnica de pies,intermediate,13/01/2026,60.00,si,no
-S3336,Daniel Guerrero,daniel.guerrero82@gmail.com,630116819,05/12/1998,Madrid,course,Iniciación al boulder (4 sesiones),intermediate,13/01/2026,45.00,si,no
-S3515,Elena Márquez,elenamarquez19@icloud.com,613 785 362,19/02/1977,Pozuelo de Alarcón,birthday_party,Cumpleaños infantil (10 niños),,21/01/2026,180.00,si,no
-S3004,Marcos Santos Munoz,marcossantos55@gmail.com,657203420,17/08/1977,Madrid,course,Técnica de pies,intermediate,22/01/2026,60.00,si,no
-S3247,Alba Rubio,alba.rubio@empresa-30.es,668 907 254,27/09/1980,Alcobendas,course,Entrenamiento de fuerza para escalada,intermediate,04/02/2026,60.00,no,si
-S3099,Daniel León,danielleon7@outlook.com,(+34) 746 05 13 51,19/12/1986,Madrid,course,Técnica de pies,beginner,05/02/2026,60.00,no,si
-S3152,LUCAS FLORES FERNÁNDEZ,lucas.flores96@gmail.com,+34 771 219 868,03/03/1981,Móstoles,course,Técnica de pies,advanced,06/02/2026,60.00,no,no
-S3315,adrián guerrero,adrian.guerrero95@outlook.com,637457017,20/01/1979,Pozuelo de Alarcón,course,Iniciación al boulder (4 sesiones),advanced,15/02/2026,45.00,no,si
-S3017,hugo díaz,hugodiaz34@gmail.com,796 725 949,04/09/1974,Pozuelo de Alarcón,course,Lectura de bloques,advanced,21/02/2026,35.00,si,si
-S3268,Ignacio Leon Dominguez,ignacio_leon@hotmail.com,736157156,25/04/2001,Móstoles,course,Iniciación al boulder (4 sesiones),beginner,24/02/2026,45.00,no,no
-S3317,Gonzalo Iglesias Marquez,giglesias@outlook.com,+34 644 841 524,19/12/2006,,course,Iniciación al boulder (4 sesiones),intermediate,28/02/2026,45.00,si,no
-S3432,Laura Delgado Morales,lauradelgado18@hotmail.com,618-73-32-84,08/09/2007,,trial_request,Clase de prueba gratuita,,02/03/2026,0.00,si,no
-S3295,Pablo Cruz Gil,,0034694918286,05/08/1977,Móstoles,course,Iniciación al boulder (4 sesiones),intermediate,06/03/2026,45.00,no,no
-S3361,Paula Castro Vidal,paulacastro53@hotmail.com,0034782582462,23/12/1987,Madrid,course,Iniciación al boulder (4 sesiones),beginner,07/03/2026,45.00,si,si
-S3488,Irene Marquez Cortes,irene.marquez96@gmail.com,687634006,07/12/1979,Las Rozas,birthday_party,Cumpleaños infantil (10 niños),,15/03/2026,180.00,si,si
-S3401,David Marín,davidmarin44@gmail.com,0034732669164,13/09/2007,Móstoles,trial_request,Clase de prueba gratuita,,17/03/2026,0.00,si,no
-S3342,LORENA ALONSO SANZ,lorenaalonso@gmail.com,(+34) 664 04 22 72,23/03/1979,Rivas-Vaciamadrid,course,Iniciación al boulder (4 sesiones),intermediate,18/03/2026,45.00,si,si
-S3370,lucía díaz,luciadiaz@gmail.com,698681258,23/08/1989,Móstoles,course,Iniciación al boulder (4 sesiones),beginner,31/03/2026,45.00,si,no
-S3411,NOELIA MARÍN CANO,noelia.marin95@gmail.com,773-06-12-59,21/05/1997,Getafe,trial_request,Clase de prueba gratuita,,02/04/2026,0.00,si,no
-S3449,Beatriz Martín,beatriz.martin@outlook.com,676-55-12-31,27/10/1995,Madrid,trial_request,Clase de prueba gratuita,,04/04/2026,0.00,si,si
-S3127,Laura León,lauraleon56@hotmail.com,734-63-54-69,14/02/1999,Rivas-Vaciamadrid,course,Iniciación al boulder (4 sesiones),intermediate,06/04/2026,45.00,si,si
-S3234,Alba García,albagarcia96+bloque@gmail.com,,21/05/2000,Madrid,course,Iniciación al boulder (4 sesiones),beginner,07/04/2026,45.00,no,si
-S3352,Íñigo Cano,inigocano@icloud.com,+34 681 715 050,11/10/1993,Madrid,course,Iniciación al boulder (4 sesiones),advanced,13/04/2026,45.00,si,no
-S3131,Lucas Méndez,lucasmendez65@yahoo.es,613-55-50-79,26/05/2004,Leganés,course,Técnica de pies,advanced,15/04/2026,60.00,si,no
-S3129,Daniel Cano Prieto,dcano@yahoo.es,719765943,04/02/2002,Alcorcón,course,Entrenamiento de fuerza para escalada,intermediate,18/04/2026,120.00,si,no
-S3082,Iván Gutiérrez,,0034646409507,02/04/2002,Rivas-Vaciamadrid,course,Iniciación al boulder (4 sesiones),beginner,21/04/2026,45.00,si,no
-S3040,Silvia Garrido,,667222299,16/03/2007,,course,Iniciación al boulder (4 sesiones),beginner,22/04/2026,45.00,no,no
-S3176,  Noelia  Domínguez ,,0034667225574,14/07/1993,Las Rozas,course,Técnica de pies,beginner,27/04/2026,60.00,si,no
-S3509,Álvaro Santos,alvaro.santos70@hotmail.com,648-04-11-71,18/06/1989,Madrid,birthday_party,Cumpleaños infantil (10 niños),,21/05/2026,180.00,no,si
-S3277,Marta López,marta.lopez@outlook.com,633-39-34-95,23/04/1989,Madrid,course,Iniciación al boulder (4 sesiones),intermediate,24/05/2026,45.00,si,no
-S3196,Lucas Jiménez,lucasjimenez@gmail.com,696-94-97-97,04/12/1979,Móstoles,course,Entrenamiento de fuerza para escalada,intermediate,04/06/2026,120.00,si,no
-S3398,Diego Martín,diego.martin@icloud.com,+34 613 127 159,10/11/1976,Rivas-Vaciamadrid,trial_request,Clase de prueba gratuita,,08/06/2026,0.00,no,no
-S3254,David Delgado Medina,david.delgado@empresa-5.es,621 167 807,25/11/1982,Alcobendas,course,Técnica de pies,beginner,09/06/2026,60.00,no,si
-S3008,  Héctor  Díaz ,hectordiaz @ gmail.com,676 206 619,18/10/1997,Móstoles,course,Técnica de pies,intermediate,10/06/2026,60.00,si,si
-S3296,pablo cruz,pablo.cruz84@gmail.com,694918286,05/08/1977,Móstoles,course,Lectura de bloques,intermediate,14/06/2026,60.00,no,si
-S3387,Noelia León,noelia_leon@gmail.com,635669039,28/05/1990,Pozuelo de Alarcón,course,Iniciación al boulder (4 sesiones),advanced,16/06/2026,45.00,si,si
-S3171,Tomás Márquez,tomasmarquez@gmail.com,696209691,15/10/1978,Pozuelo de Alarcón,course,Técnica de pies,intermediate,18/06/2026,60.00,si,si
-S3440,Andrea Guerrero,andreaguerrero44@gmail.com,622644180,23/12/1986,Madrid,trial_request,Clase de prueba gratuita,,18/06/2026,0.00,no,no
-S3373,carmen torres,carmen.torres99@gmail.com,697655362,26/10/1987,Alcobendas,course,Iniciación al boulder (4 sesiones),intermediate,19/06/2026,45.00,no,si
-S3165,Noelia Alonso,NALONSO@HOTMAIL.COM,753824204,19/11/1985,Las Rozas,course,Lectura de bloques,beginner,23/06/2026,35.00,no,no
-S3049,Hugo Sánchez,hugo.sanchez83@outlook.com,(+34) 654 09 17 74,20/04/1984,Madrid,course,Iniciación al boulder (4 sesiones),intermediate,27/06/2026,45.00,si,no
-S3146,Claudia Pérez,,739-11-51-10,07/06/1990,Madrid,course,Técnica de pies,beginner,03/07/2026,60.00,no,si
-S3199,Nicolás Gómez,nicolas.gomez77@gmail.com,699-35-10-21,21/09/1990,Móstoles,course,Técnica de pies,advanced,03/07/2026,60.00,si,no
-S3207,Hector Fernandez Flores,hectorfernandez53@gmail.com,670-33-16-83,27/09/1974,Madrid,course,Iniciación al boulder (4 sesiones),beginner,04/07/2026,45.00,no,no
-S3444,Lucas Torres Prieto,lucastorres2@outlook.com,(+34) 628 54 89 30,01/08/2004,Madrid,trial_request,Clase de prueba gratuita,,05/07/2026,0.00,si,no
-S3372,Lucía Díaz,luciadiaz@gmail.com,+34 698 681 258,23/08/1989,Móstoles,course,Técnica de pies,beginner,07/07/2026,60.00,si,si
-S3108,Mónica Gil,mgil+bloque@gmail.com,,24/09/1996,Móstoles,course,Iniciación al boulder (4 sesiones),beginner,14/07/2026,45.00,no,no
-S3132,PATRICIA RAMÍREZ NÚÑEZ,patricia_ramirez@gmail.com,0034631522918,21/05/2003,Alcobendas,course,Entrenamiento de fuerza para escalada,beginner,20/07/2026,120.00,no,si
-S3454,  Rubén  Delgado ,ruben_delgado@icloud.com,632 936 835,07/11/1986,Leganés,trial_request,Clase de prueba gratuita,,21/07/2026,0.00,no,no
-S3428,Gonzalo Castillo Castillo,,731-14-12-49,09/11/2004,Las Rozas,trial_request,Clase de prueba gratuita,,24/07/2026,0.00,si,si
-S3161,NICOLÁS DOMÍNGUEZ NAVARRO,,619-32-15-39,05/07/1986,Alcobendas,course,Lectura de bloques,beginner,25/07/2026,35.00,si,no
-S3161,NICOLÁS DOMÍNGUEZ NAVARRO,,619-32-15-39,05/07/1986,Alcobendas,course,Lectura de bloques,beginner,25/07/2026,35.00,si,no
-S3259,  Álvaro  Castro ,alvarocastro@outlook.com,631177595,26/04/1982,Alcobendas,course,Iniciación al boulder (4 sesiones),beginner,28/07/2026,45.00,si,no
-S3374,Carmen Torres Romero,carmen.torres99@gmail.com,0034697655362,26/10/1987,Alcobendas,course,Lectura de bloques,intermediate,29/07/2026,60.00,no,no
-S3502,Sara Rubio,sara.rubio@gmail.com,637 623 250,17/10/1980,Alcobendas,birthday_party,Cumpleaños infantil (10 niños),,29/07/2026,180.00,no,no
-S3194,Elena Marín,n/a,664631148,12/10/1996,Móstoles,course,Lectura de bloques,beginner,31/07/2026,35.00,no,no
-S3407,Martín Iglesias,martin.iglesias@gmail.com,610464410,04/04/1974,,trial_request,Clase de prueba gratuita,,02/08/2026,0.00,si,no
-S3221,Sofía Gutiérrez,sofia.gutierrez82@hotmail.com,610-64-09-63,08/12/1988,Madrid,course,Iniciación al boulder (4 sesiones),advanced,03/08/2026,45.00,si,no
-S3246,Samuel Sanchez Molina,samuel.sanchez@empresa-10.es,713-42-19-99,09/07/1987,Las Rozas,course,Técnica de pies,intermediate,05/08/2026,60.00,si,no
-S3025,Rodrigo Gallego,RODRIGOGALLEGO@ICLOUD.COM,661-00-54-34,24/10/1988,,course,Entrenamiento de fuerza para escalada,intermediate,09/08/2026,120.00,si,no
-S3275,Cristina León,cristinaleon@yahoo.es,649 494 599,21/05/2001,Madrid,course,Iniciación al boulder (4 sesiones),beginner,09/08/2026,45.00,si,si
-S3096,Patricia Lopez Rodriguez,plopez+bloque@gmail.com,,17/07/1981,Madrid,course,Técnica de pies,beginner,21/08/2026,60.00,no,no
-S3166,ainhoa cortés,no tengo,711886511,16/05/1980,Leganés,course,Técnica de pies,beginner,22/08/2026,60.00,si,no
-S3367,Pablo Flores Gallego,pabloflores@hotmail.com,635 861 086,02/12/1978,Leganés,course,Iniciación al boulder (4 sesiones),intermediate,22/08/2026,45.00,si,si
-S3215,Natalia González,nataliagonzalez@yahoo.es,683484507,10/10/2001,Getafe,course,Técnica de pies,beginner,01/09/2026,60.00,si,no
-S3190,Noelia Méndez,,+34 631 830 867,03/08/1987,Madrid,course,Lectura de bloques,beginner,03/09/2026,35.00,si,no
-S3510,Natalia Ramírez,natalia.ramirez87@icloud.com,0034633481364,02/04/1982,Rivas-Vaciamadrid,birthday_party,Cumpleaños infantil (10 niños),,03/09/2026,180.00,si,no
-S3240,Andrea Vázquez,andrea.vazquez+bloque@gmail.com,,24/01/2003,Madrid,course,Iniciación al boulder (4 sesiones),intermediate,04/09/2026,45.00,si,si
-S3287,Ana Gil,ana.gil96@gmail.com,674-69-26-30,15/02/1996,,course,Iniciación al boulder (4 sesiones),intermediate,06/09/2026,45.00,si,si
-S3429,Lucas Ramírez,,716814699,02/03/2001,Getafe,trial_request,Clase de prueba gratuita,,08/09/2026,0.00,si,no
-S3362,Julia Fernandez Flores,juliafernandez78@icloud.com,+34 644 773 962,07/05/1991,Madrid,course,Iniciación al boulder (4 sesiones),intermediate,16/09/2026,45.00,si,si
-S3139,Nicolás Herrera,nicolas.herrera72@yahoo.es,616-68-26-45,06/02/1994,Madrid,course,Iniciación al boulder (4 sesiones),advanced,17/09/2026,45.00,no,no
-S3058,Héctor Pérez,hector.perez83@icloud.com,632-99-14-21,11/11/1984,Leganés,course,Lectura de bloques,advanced,18/09/2026,35.00,si,si
-S3242,Héctor Cano,hector.cano@empresa-11.es,723-20-06-13,25/01/1992,Getafe,course,Entrenamiento de fuerza para escalada,beginner,27/09/2026,60.00,no,si
-S3020,Andrea Cortes Marquez,andreacortes82@hotmail.com,769 629 268,13/10/1997,Leganés,course,Entrenamiento de fuerza para escalada,advanced,04/10/2026,120.00,no,no
-S3386,DAVID CRUZ DELGADO,,+34 690 105 660,17/10/1989,Alcorcón,course,Iniciación al boulder (4 sesiones),beginner,09/10/2026,45.00,si,no
-S3036,Rodrigo Hernández,rodrigo.hernandez81@gmail.com,(+34) 691 66 62 47,23/12/1994,Alcorcón,course,Entrenamiento de fuerza para escalada,intermediate,11/10/2026,120.00,no,si
-S3149,JULIA HERRERA ALONSO,jherrera@gmail.com,+34 611 309 365,11/08/1995,Leganés,course,Técnica de pies,advanced,13/10/2026,60.00,si,si
-S3162,Martín Delgado,,(+34) 759 16 10 30,09/04/1995,Leganés,course,Iniciación al boulder (4 sesiones),advanced,15/10/2026,45.00,si,no
-S3393,Julia Flores,julia.flores@icloud.com,658-99-37-95,17/07/1995,Madrid,course,Iniciación al boulder (4 sesiones),intermediate,02/11/2026,45.00,si,no
-S3155,Leire Rodríguez,,+34 623 898 228,15/12/1998,Las Rozas,course,Entrenamiento de fuerza para escalada,intermediate,04/11/2026,120.00,si,no
-S3365,Julia Fernández,juliafernandez78@icloud.com,644 773 962,07/05/1991,Madrid,course,Lectura de bloques,intermediate,09/11/2026,60.00,si,si
-S3134,Paula Medina Lozano,paulamedina@gmail.com,692 910 341,23/01/2001,Leganés,course,Lectura de bloques,beginner,12/11/2026,35.00,si,no
-S3033,Mario Cruz Moreno,,760 924 699,08/07/1987,Móstoles,course,Lectura de bloques,intermediate,13/11/2026,35.00,si,si
-S3066,Nerea Sanz Romero,nerea_sanz@gmail.com,711696648,02/03/1991,Madrid,course,Técnica de pies,intermediate,13/11/2026,60.00,si,no
-S3122,JULIA HERNÁNDEZ ORTIZ,julia.hernandez70@gmail.com,+34 624 119 284,23/07/1977,Pozuelo de Alarcón,course,Iniciación al boulder (4 sesiones),beginner,14/11/2026,45.00,no,si
-S3013,Inés Fernández,inesfernandez71@hotmail.com,0034655286442,18/03/1991,Madrid,course,Lectura de bloques,beginner,18/11/2026,35.00,si,no
-S3200,Ignacio Delgado,ignaciodelgado9@yahoo.es,683-93-55-16,24/02/1984,Leganés,course,Técnica de pies,advanced,18/11/2026,60.00,si,si
-S3092,Nerea Flores Delgado,nereaflores59@gmail.com,793-68-95-69,27/03/1976,Rivas-Vaciamadrid,course,Entrenamiento de fuerza para escalada,intermediate,22/11/2026,120.00,no,no
-S3142,  Víctor  Gómez ,-,0034685517622,11/11/1979,Madrid,course,Iniciación al boulder (4 sesiones),advanced,22/11/2026,45.00,si,si
-S3209,Nicolás Gallego,nicolas.gallego@hotmail.com,+34 616 285 193,15/12/1989,Móstoles,course,Iniciación al boulder (4 sesiones),beginner,22/11/2026,45.00,si,si
-S3191,Iván Marín,ivanmarin@gmail.com,0034652512250,11/06/2007,Getafe,course,Iniciación al boulder (4 sesiones),beginner,26/11/2026,45.00,si,si
-S3481,CARMEN GARCÍA RUIZ,carmen.garcia@icloud.com,0034658863433,21/11/1985,Móstoles,birthday_party,Cumpleaños infantil (10 niños),,27/11/2026,180.00,si,no
-S3222,MARTÍN GARRIDO LEÓN,martingarrido@gmail.com,641155599,22/02/1980,Madrid,course,Entrenamiento de fuerza para escalada,intermediate,28/11/2026,120.00,si,si
-S3505,Andrés Torres,andrestorres34@gmail.com,656109973,27/09/1989,Madrid,birthday_party,Cumpleaños infantil (10 niños),,28/11/2026,180.00,no,si
-S3231,  Íñigo  Domínguez ,inigodominguez4+bloque@gmail.com,,25/07/1997,Madrid,course,Iniciación al boulder (4 sesiones),intermediate,29/11/2026,45.00,no,si
-S3063,Álvaro Castro,alvarocastro@hotmail.com,+34 689 547 692,03/06/1977,Leganés,course,Lectura de bloques,intermediate,04/12/2026,35.00,si,no
-S3219,Íñigo Serrano,no tengo,688393952,06/09/1994,Alcobendas,course,Lectura de bloques,intermediate,05/12/2026,35.00,si,no
-S3039,Nicolás Cortés,ncortes@icloud.com,(+34) 681 64 97 78,15/07/1988,Madrid,course,Iniciación al boulder (4 sesiones),intermediate,14/12/2026,45.00,si,no
+S3505,Rubén Márquez,rubenmarquez1@yahoo.es,(+34) 749 10 26 50,28/05/1984,Bilbao,birthday_party,Cumpleaños surfero en la playa (10 niños),,03/01/2025,220.00,si,si
+S3433,Hugo Cano,hugo.cano@gmail.com,(+34) 621 59 37 60,24/08/1984,Santander,trial_request,Clase de prueba gratuita,,04/01/2025,0.00,no,no
+S3273,Natalia Serrano,natalia.serrano@gmail.com,790-47-14-73,26/12/1995,Valladolid,course,Curso de iniciación (5 días),intermediate,06/01/2025,140.00,no,no
+S3466,Rubén Delgado,ruben_delgado@icloud.com,632 936 835,07/11/1986,Torrelavega,trial_request,Clase de prueba gratuita,,09/01/2025,0.00,no,si
+S3292,Ana Gil,ana.gil96@gmail.com,0034674692630,15/02/1996,Bilbao,course,Curso de iniciación (5 días),intermediate,21/01/2025,140.00,si,si
+S3295,íñigo garcía,igarcia@icloud.com,676 534 328,11/08/1988,Ribamontán al Mar,course,Curso de iniciación (5 días),beginner,27/01/2025,140.00,si,si
+S3026,Sofía Rodríguez,srodriguez@outlook.com,0034650687645,04/07/1990,Madrid,course,Curso de iniciación (5 días),beginner,08/02/2025,140.00,si,no
+S3483,rubén gutiérrez,ruben.gutierrez93@gmail.com,656 672 674,25/06/1983,Madrid,birthday_party,Cumpleaños surfero en la playa (10 niños),,20/02/2025,220.00,si,si
+S3265,Ignacio León,ignacio_leon@hotmail.com,0034736157156,25/04/2001,Valladolid,course,Curso de iniciación (5 días),beginner,27/02/2025,140.00,no,si
+S3530,LAURA MORENO MÁRQUEZ,laura.moreno@gmail.com,679 315 074,03/04/1988,Ribamontán al Mar,birthday_party,Cumpleaños surfero en la playa (10 niños),,28/02/2025,220.00,si,no
+S3061,David Cortés,,718 362 579,28/02/1985,Bilbao,course,Surfskate para surfistas,intermediate,15/03/2025,40.00,no,si
+S3276,Natalia Serrano,natalia.serrano@gmail.com,(+34) 790 47 14 73,26/12/1995,,course,Curso de iniciación (5 días),intermediate,18/03/2025,140.00,no,si
+S3126,Adrián Castillo,adrian.castillo77@hotmail.com,686-71-17-18,19/05/1988,Madrid,course,Perfeccionamiento: lectura de olas,beginner,21/03/2025,90.00,si,si
+S3092,Javier Pérez,n/a,+34 694 765 388,14/12/1979,,course,Perfeccionamiento: lectura de olas,beginner,22/03/2025,90.00,si,si
+S3452,Ruben Calvo Ortiz,ruben.calvo@outlook.com,+34 685 393 051,19/05/2004,Santander,trial_request,Clase de prueba gratuita,,25/03/2025,0.00,no,si
+S3509,Álvaro Ortiz,,644 488 083,17/03/1988,Madrid,birthday_party,Cumpleaños surfero en la playa (10 niños),,25/03/2025,220.00,si,no
+S3068,PABLO NAVARRO HERNÁNDEZ,PABLONAVARRO@HOTMAIL.COM,771629903,11/03/2006,Madrid,course,Curso de iniciación (5 días),intermediate,26/03/2025,140.00,si,no
+S3458,Lucas Torres,lucastorres2@outlook.com,628-54-89-30,01/08/2004,Santander,trial_request,Clase de prueba gratuita,,03/04/2025,0.00,si,no
+S3046,Nicolas Nunez Lozano,NICOLASNUNEZ38@YAHOO.ES,664299382,28/05/1980,Burgos,course,Surf camp fin de semana,intermediate,08/04/2025,220.00,si,no
+S3279,649-49-45-99,cristinaleon@yahoo.es,649-49-45-99,21/05/2001,,course,Curso de iniciación (5 días),beginner,17/04/2025,140.00,si,no
+S3418,Diego Martín,diego.martin@icloud.com,613127159,10/11/1976,Burgos,trial_request,Clase de prueba gratuita,,24/04/2025,0.00,no,si
+S3523,Natalia Ramirez Flores,natalia.ramirez87@icloud.com,633 481 364,02/04/1982,Burgos,birthday_party,Cumpleaños surfero en la playa (10 niños),,01/05/2025,220.00,si,no
+S3294,Ana Gil,ana.gil96@gmail.com,0034674692630,15/02/1996,,course,Surfskate para surfistas,intermediate,06/05/2025,40.00,si,no
+S3326,CARMEN VIDAL NÚÑEZ,carmen.vidal@icloud.com,+34 637 881 960,01/07/1976,Madrid,course,Curso de iniciación (5 días),intermediate,06/05/2025,140.00,si,no
+S3066,Cristina Blanco,cristina.blanco@outlook.com,(+34) 649 47 50 61,12/06/2005,Santander,course,Surf camp fin de semana,intermediate,21/05/2025,220.00,no,no
+S3066,Cristina Blanco,cristina.blanco@outlook.com,(+34) 649 47 50 61,12/06/2005,Santander,course,Surf camp fin de semana,intermediate,21/05/2025,220.00,no,no
+S3100,Pablo Ramos,,0034687279269,07/11/1982,Santander,course,Perfeccionamiento: lectura de olas,beginner,30/05/2025,90.00,si,si
+S3040,Noelia Ruiz,no tengo,638-85-99-89,20/08/1989,Laredo,course,Perfeccionamiento: lectura de olas,intermediate,06/06/2025,90.00,no,no
+S3221,Leire Castro,leirecastro74+marea@gmail.com,,10/08/1989,Santander,course,Curso de iniciación (5 días),beginner,06/06/2025,140.00,si,no
+S3315,Inigo Suarez Dominguez,inigo.suarez@gmail.com,+34 657 203 396,08/04/1985,Somo,course,Curso de iniciación (5 días),advanced,10/06/2025,140.00,si,si
+S3406,Noelia León,noelia_leon@gmail.com,+34 635 669 039,28/05/1990,Bilbao,course,Curso de iniciación (5 días),advanced,14/06/2025,140.00,si,no
+S3312,PABLO CRUZ GIL,pablo.cruz84@gmail.com,(+34) 694 91 82 86,05/08/1977,Valladolid,course,Curso de iniciación (5 días),intermediate,19/06/2025,140.00,no,no
+S3097,LORENA CRUZ RAMOS,lorenacruz94@gmail.com,0034660140025,02/04/2002,Valladolid,course,Surfskate para surfistas,intermediate,22/06/2025,40.00,no,si
+S3267,Nerea Díaz,nerea_diaz@yahoo.es,(+34) 792 44 96 36,04/06/1992,Burgos,course,Curso de iniciación (5 días),intermediate,27/06/2025,140.00,no,no
+S3354,Lorena Alonso,,+34 664 042 272,23/03/1979,Burgos,course,Curso de iniciación (5 días),intermediate,28/06/2025,140.00,si,no
+S3062,nerea sanz,nerea_sanz@gmail.com,711-69-66-48,02/03/1991,Santander,course,Surfskate para surfistas,intermediate,29/06/2025,40.00,si,no
+S3198,  Diego  Ruiz ,,(+34) 729 56 57 52,19/07/2005,Burgos,course,Surf camp fin de semana,beginner,30/06/2025,220.00,no,si
+S3428,Martín Iglesias,martin.iglesias@gmail.com,0034610464410,04/04/1974,Laredo,trial_request,Clase de prueba gratuita,,03/07/2025,0.00,si,si
+S3256,Jorge Garrido,jorge.garrido@empresa-27.es,0034661579910,07/11/1994,,course,Surfskate para surfistas,beginner,06/07/2025,40.00,no,no
+S3340,Lorena Gómez,lorena.gomez85@icloud.com,643-74-66-98,19/08/1998,Ribamontán al Mar,course,Curso de iniciación (5 días),intermediate,13/07/2025,140.00,si,no
+S3103,Julia Hernández,,(+34) 624 11 92 84,23/07/1977,Bilbao,course,Curso de iniciación (5 días),beginner,14/07/2025,140.00,no,no
+S3257,631177595,alvarocastro@outlook.com,631177595,26/04/1982,Madrid,course,Curso de iniciación (5 días),beginner,21/07/2025,140.00,si,si
+S3473,Samuel Jiménez,samuel.jimenez93@gmail.com,+34 757 620 564,18/09/1976,Bilbao,trial_request,Clase de prueba gratuita,,24/07/2025,0.00,si,no
+S3339,Carmen López,carmenlopez@icloud.com,631 606 626,21/11/1999,Madrid,course,Curso de iniciación (5 días),beginner,30/07/2025,140.00,si,no
+S3421,David Marín,davidmarin44@gmail.com,732669164,13/09/2007,Valladolid,trial_request,Clase de prueba gratuita,,03/08/2025,0.00,si,no
+S3358,Lorena Alonso,lorenaalonso@gmail.com,664 042 272,23/03/1979,Burgos,course,Surf camp fin de semana,intermediate,08/08/2025,220.00,si,si
+S3262,  Carmen  Cruz ,ccruz@outlook.com,678703126,12/02/2004,Torrelavega,course,Curso de iniciación (5 días),intermediate,09/08/2025,140.00,no,si
+S3319,Íñigo Suárez,inigo.suarez@gmail.com,+34 657 203 396,08/04/1985,Somo,course,Surf camp fin de semana,advanced,09/08/2025,220.00,si,no
+S3382,Maria Gallego Nunez,mgallego@gmail.com,679-82-80-24,10/07/1998,Ribamontán al Mar,course,Curso de iniciación (5 días),advanced,14/08/2025,140.00,si,si
+S3413,Julia Flores,julia.flores@icloud.com,658993795,17/07/1995,Santander,course,Curso de iniciación (5 días),intermediate,25/08/2025,140.00,si,no
+S3282,ANDRÉS DELGADO MÉNDEZ,andresdelgado@gmail.com,0034761506030,22/09/1978,Valladolid,course,Curso de iniciación (5 días),advanced,29/08/2025,140.00,si,no
+S3073,Diego Márquez,,644-54-31-44,24/10/1981,Torrelavega,course,Surfskate para surfistas,intermediate,01/09/2025,40.00,no,si
+S3189,Marcos Castro,mc.astro@gmail.com,,11/04/2005,Madrid,course,Surf camp fin de semana,advanced,01/09/2025,220.00,si,no
+S3185,Ignacio Delgado,ignaciodelgado9@yahoo.es,683-93-55-16,24/02/1984,Torrelavega,course,Perfeccionamiento: lectura de olas,advanced,09/09/2025,90.00,si,no
+S3468,Ainhoa Guerrero Romero,ainhoaguerrero@yahoo.es,+34 623 389 830,11/08/2007,Torrelavega,trial_request,Clase de prueba gratuita,,16/09/2025,0.00,no,no
+S3436,Nerea Garrido,nerea_garrido@icloud.com,698127681,02/08/1992,Santander,trial_request,Clase de prueba gratuita,,19/09/2025,0.00,si,si
+S3081,JAVIER SANTOS LOZANO,,(+34) 652 91 45 00,18/07/1975,Madrid,course,Curso de iniciación (5 días),intermediate,27/09/2025,140.00,si,no
+S3081,JAVIER SANTOS LOZANO,,(+34) 652 91 45 00,18/07/1975,Madrid,course,Curso de iniciación (5 días),intermediate,27/09/2025,140.00,si,no
+S3313,Pablo Cruz,pablo.cruz84@gmail,694 918 286,05/08/1977,Valladolid,course,Surfskate para surfistas,intermediate,01/10/2025,40.00,no,si
+S3336,Gonzalo Medina,gonzalo.medina77@yahoo.es,(+34) 621 39 54 57,08/05/1990,Bilbao,course,Curso de iniciación (5 días),intermediate,15/10/2025,140.00,si,no
+S3243,Marta Domínguez,marta.dominguez@empresa-26.es,722-02-02-28,16/05/1997,Ribamontán al Mar,course,Curso de iniciación (5 días),intermediate,19/10/2025,140.00,si,no
+S3192,Héctor Fernández,hectorfernandez53@gmail.com,670-33-16-83,27/09/1974,Santander,course,Curso de iniciación (5 días),beginner,24/10/2025,140.00,no,no
+S3142,  Laura  Guerrero ,lauraguerrero44@gmail.com,+34 633 851 498,27/02/1977,Burgos,course,Curso de iniciación (5 días),beginner,29/10/2025,140.00,si,no
+S3248,Pablo Fernández,pablo.fernandez@empresa-29.es,741 129 415,20/10/1990,Valladolid,course,Surf camp fin de semana,intermediate,10/11/2025,220.00,no,no
+S3470,Andrés Gil,-,648690998,27/05/1998,Santander,trial_request,Clase de prueba gratuita,,11/11/2025,0.00,si,no
+S3102,Lucas Méndez,no tengo,780307622,20/04/1978,Torrelavega,course,Perfeccionamiento: lectura de olas,intermediate,20/11/2025,90.00,si,no
+S3381,PABLO FLORES GALLEGO,pabloflores@hotmail.com,+34 635 861 086,02/12/1978,Torrelavega,course,Curso de iniciación (5 días),intermediate,21/11/2025,140.00,si,no
+S3286,Andrés Delgado,andresdelgado@gmail.com,0034761506030,22/09/1978,Valladolid,course,Perfeccionamiento: lectura de olas,advanced,24/11/2025,90.00,si,si
+S3479,noelia núñez,noelianunez@icloud.com,671 266 581,12/11/1991,Madrid,trial_request,Clase de prueba gratuita,,25/11/2025,0.00,si,no
+S3006,Héctor Díaz,hectordiaz@gmail.com,676206619,18/10/1997,Valladolid,course,Curso de iniciación (5 días),intermediate,30/11/2025,140.00,si,no
+S3417,Julia Flores,julia.flores@icloud.com,658 993 795,17/07/1995,,course,Surf camp fin de semana,intermediate,06/12/2025,220.00,si,no
+S3346,Daniel Guerrero,daniel.guerrero82@gmail.com,(+34) 630 11 68 19,05/12/1998,Santander,course,Curso de iniciación (5 días),intermediate,14/12/2025,140.00,si,no
+S3238,ALBA RUBIO MARÍN,alba.rubio@empresa-30.es,0034668907254,27/09/1980,,course,Surfskate para surfistas,intermediate,17/12/2025,40.00,no,si
+S3216,Alba García,albagarcia96+marea@gmail.com,,21/05/2000,Somo,course,Curso de iniciación (5 días),beginner,22/12/2025,140.00,no,no
+S3488,laura pérez,lauraperez@icloud.com,647849335,16/09/1984,Somo,birthday_party,Cumpleaños surfero en la playa (10 niños),,01/01/2026,220.00,no,no
+S3373,Paula Castro,paulacastro53@hotmail.com,782 582 462,23/12/1987,Santander,course,Curso de iniciación (5 días),beginner,02/01/2026,140.00,si,no
+S3116,Lucas Mendez Rubio,lucasmendez65@yahoo.es,(+34) 613 55 50 79,26/05/2004,Torrelavega,course,Surf camp fin de semana,advanced,08/01/2026,220.00,si,no
+S3512,Rodrigo Sanz Hernandez,rodrigo.sanz99@gmail.com,665439065,16/11/1984,Santander,birthday_party,Cumpleaños surfero en la playa (10 niños),,08/01/2026,220.00,no,no
+S3338,gonzalo medina,gonzalo.medina77@yahoo.es,621-39-54-57,08/05/1990,Bilbao,course,Perfeccionamiento: lectura de olas,intermediate,11/01/2026,90.00,si,no
+S3446,Gonzalo Castillo Castillo,gonzalo.castillo78@gmail.com,(+34) 731 14 12 49,09/11/2004,Madrid,trial_request,Clase de prueba gratuita,,11/01/2026,0.00,si,no
+S3268,Marcos Medina Gonzalez,marcosmedina98@icloud.com,0034681064597,19/03/2001,Madrid,course,Curso de iniciación (5 días),intermediate,19/01/2026,140.00,si,si
+S3350,Nicolás Ruiz,nicolas.ruiz@outlook.com,(+34) 689 54 56 74,13/04/1993,Valladolid,course,Curso de iniciación (5 días),advanced,30/01/2026,140.00,si,no
+S3426,0034611878862,rauldelgado@hotmail.com,0034611878862,09/08/1999,Laredo,trial_request,Clase de prueba gratuita,,31/01/2026,0.00,no,no
+S3209,Rodrigo Lozano,rodrigolozano+marea@gmail.com,,21/10/1983,Madrid,course,Curso de iniciación (5 días),advanced,02/02/2026,140.00,si,no
+S3461,BEATRIZ MARTÍN GIL,beatriz.martin@outlook.com,(+34) 676 55 12 31,27/10/1995,Santander,trial_request,Clase de prueba gratuita,,04/02/2026,0.00,si,no
+S3501,Jorge Márquez,jorgemarquez68@outlook.com,697-48-91-28,08/04/1983,,birthday_party,Cumpleaños surfero en la playa (10 niños),,12/02/2026,220.00,si,no
+S3105,laura león,lauraleon56@hotmail.com,(+34) 734 63 54 69,14/02/1999,Burgos,course,Surfskate para surfistas,intermediate,21/02/2026,40.00,si,si
+S3491,Carmen García,carmen.garcia@icloud.com,658-86-34-33,21/11/1985,Valladolid,birthday_party,Cumpleaños surfero en la playa (10 niños),,24/02/2026,220.00,si,no
+S3041,HUGO SÁNCHEZ RUIZ,hugo.sanchez83@outlook.com,0034654091774,20/04/1984,Santander,course,Curso de iniciación (5 días),intermediate,27/02/2026,140.00,si,no
+S3424,Sofia Martinez Gutierrez,sofiamartinez16@hotmail.com,(+34) 638 37 60 43,23/09/1990,Ribamontán al Mar,trial_request,Clase de prueba gratuita,,28/02/2026,0.00,si,si
+S3091,Daniel León,danielleon7@outlook.com,746051351,19/12/1986,Somo,course,Curso de iniciación (5 días),beginner,06/03/2026,140.00,no,si
+S3380,julia fernández,juliafernandez78@icloud.com,(+34) 644 77 39 62,07/05/1991,,course,Curso de iniciación (5 días),intermediate,08/03/2026,140.00,si,no
+S3306,Beatriz Molina Romero,beatriz.molina95@gmail.com,0034699932691,22/10/1989,Madrid,course,Curso de iniciación (5 días),intermediate,10/03/2026,140.00,no,no
+S3280,  Marta  López ,marta.lopez@outlook.com,633393495,23/04/1989,Somo,course,Curso de iniciación (5 días),intermediate,15/03/2026,140.00,si,no
+S3514,ANDRÉS TORRES HERRERA,andrestorres34@gmail.com,656 109 973,27/09/1989,Santander,birthday_party,Cumpleaños surfero en la playa (10 niños),,16/03/2026,220.00,no,no
+S3164,Noelia Domínguez,noelia.dominguez91@hotmail.com,0034667225574,14/07/1993,Madrid,course,Curso de iniciación (5 días),beginner,19/03/2026,140.00,si,si
+S3098,Mónica Gil,mgil+marea@gmail.com,,24/09/1996,Valladolid,course,Surfskate para surfistas,beginner,30/03/2026,40.00,no,si
+S3365,  Íñigo  Cano ,inigocano@icloud.com,0034681715050,11/10/1993,Santander,course,Curso de iniciación (5 días),advanced,03/04/2026,140.00,si,no
+S3475,SOFÍA VIDAL GALLEGO,sofiavidal20@gmail.com,0034682399922,22/12/1980,Santander,trial_request,Clase de prueba gratuita,,06/04/2026,0.00,si,si
+S3359,Beatriz Martínez,beatrizmartinez13@gmail.com,614-56-62-56,04/12/1979,Madrid,course,Curso de iniciación (5 días),advanced,10/04/2026,140.00,si,no
+S3396,DAVID LÓPEZ VIDAL,david.lopez@outlook.com,638086548,23/06/2003,Valladolid,course,Curso de iniciación (5 días),intermediate,10/04/2026,140.00,si,si
+S3297,Irene Herrera,ireneherrera58@icloud.com,662-82-40-44,22/03/2008,Burgos,course,Curso de iniciación (5 días),beginner,18/04/2026,140.00,si,no
+S3440,Ivan Herrera Rubio,ivan.herrera79@gmail.com,688-90-18-59,11/08/1980,Bilbao,trial_request,Clase de prueba gratuita,,20/04/2026,0.00,si,si
+S3457,Andrea Guerrero,andreaguerrero44@gmail.com,622 644 180,23/12/1986,Santander,trial_request,Clase de prueba gratuita,,20/04/2026,0.00,no,no
+S3457,Andrea Guerrero,andreaguerrero44@gmail.com,622 644 180,23/12/1986,Santander,trial_request,Clase de prueba gratuita,,20/04/2026,0.00,no,no
+S3363,Daniel Molina,daniel.molina@hotmail.com,(+34) 785 37 32 32,09/09/1985,Laredo,course,Curso de iniciación (5 días),intermediate,22/04/2026,140.00,si,no
+S3368,Carmen Flores,carmen.flores@outlook.com,659-77-79-51,01/09/1994,Madrid,course,Curso de iniciación (5 días),beginner,23/04/2026,140.00,si,no
+S3169,CRISTINA GUERRERO LOZANO,cristina_guerrero@gmail.com,624-78-78-15,19/10/1994,Madrid,course,Surfskate para surfistas,intermediate,26/04/2026,40.00,si,si
+S3181,Lucas Jiménez,lucasjimenez@gmail.com,+34 696 949 797,04/12/1979,Valladolid,course,Surfskate para surfistas,intermediate,27/04/2026,40.00,si,si
+S3378,Paula Castro Vidal,paulacastro53@hotmail.com,782-58-24-62,23/12/1987,Santander,course,Surf camp fin de semana,beginner,28/04/2026,220.00,si,no
+S3004,Marcos Santos Munoz,marcossantos55@gmail.com,657203420,17/08/1977,Santander,course,Surfskate para surfistas,intermediate,01/05/2026,40.00,si,no
+S3410,Marta Martínez,marta.martinez@gmail.com,668931064,21/01/1984,Somo,course,Curso de iniciación (5 días),intermediate,01/05/2026,140.00,si,no
+S3447,Lucas Ramirez Flores,lramirez@icloud.com,+34 716 814 699,02/03/2001,Ribamontán al Mar,trial_request,Clase de prueba gratuita,,03/05/2026,0.00,si,no
+S3272,Marcos Medina,marcosmedina98@icloud.com,681-06-45-97,19/03/2001,Madrid,course,Perfeccionamiento: lectura de olas,intermediate,04/05/2026,90.00,si,no
+S3496,Héctor Santos,hectorsantos@gmail.com,680 028 498,20/07/1979,Madrid,birthday_party,Cumpleaños surfero en la playa (10 niños),,06/05/2026,220.00,no,no
+S3036,  Silvia  Garrido ,sgarrido@gmail.com,0034667222299,16/03/2007,Bilbao,course,Curso de iniciación (5 días),beginner,11/05/2026,140.00,no,si
+S3311,699932691,beatriz.molina95@gmail.com,699932691,22/10/1989,,course,Surfskate para surfistas,intermediate,12/05/2026,40.00,no,no
+S3430,  Noelia  Marín ,noelia.marin95@gmail.com,773061259,21/05/1997,Ribamontán al Mar,trial_request,Clase de prueba gratuita,,12/05/2026,0.00,si,no
+S3108,Hugo Martin Cano,hmartin@gmail.com,670 221 806,19/02/1989,Somo,course,Surfskate para surfistas,beginner,19/05/2026,40.00,no,no
+S3224,ANDREA VÁZQUEZ MORENO,andrea.vazquez+marea@gmail.com,,24/01/2003,Somo,course,Curso de iniciación (5 días),intermediate,21/05/2026,140.00,si,si
+S3400,Silvia Lozano,,+34 641 969 423,10/11/2009,Laredo,course,Curso de iniciación (5 días),intermediate,23/05/2026,140.00,no,no
+S3449,Laura Delgado,,0034618733284,08/09/2007,Santander,trial_request,Clase de prueba gratuita,,25/05/2026,0.00,si,si
+S3344,Ana Pérez,,+34 642 434 013,26/07/1996,,course,Curso de iniciación (5 días),advanced,27/05/2026,140.00,no,no
+S3135,Lucas Flores Fernandez,lucas.flores96@gmail.com,771219868,03/03/1981,Valladolid,course,Curso de iniciación (5 días),advanced,29/05/2026,140.00,no,no
+S3160,  Pablo  Lozano ,pablolozano@icloud.com,663290915,05/07/1977,Somo,course,Surfskate para surfistas,beginner,31/05/2026,40.00,si,si
+S3252,David Delgado,david.delgado@empresa-5.es,621 167 807,25/11/1982,Madrid,course,Perfeccionamiento: lectura de olas,beginner,03/06/2026,90.00,no,si
+S3518,álvaro santos,alvaro.santos70@hotmail.com,648 041 171,18/06/1989,Somo,birthday_party,Cumpleaños surfero en la playa (10 niños),,10/06/2026,220.00,no,si
+S3183,Nicolás Gómez,nicolas.gomez77@gmail.com,0034699351021,21/09/1990,Valladolid,course,Surf camp fin de semana,advanced,13/06/2026,220.00,si,si
+S3301,Irene Herrera,ireneherrera58@icloud.com,0034662824044,22/03/2008,Burgos,course,Surf camp fin de semana,beginner,14/06/2026,220.00,si,si
+S3233,Samuel Sanchez Molina,samuel.sanchez@empresa-10.es,713421999,09/07/1987,Madrid,course,Surfskate para surfistas,intermediate,19/06/2026,40.00,si,si
+S3099,paula martínez,paulamartinez@hotmail.com,0034732329211,14/07/2008,Ribamontán al Mar,course,Curso de iniciación (5 días),beginner,29/06/2026,140.00,si,no
+S3463,Ainhoa Diaz Lopez,adiaz@icloud.com,+34 689 989 451,04/02/2000,Burgos,trial_request,Clase de prueba gratuita,,29/06/2026,0.00,si,si
+S3143,Nicolás Domínguez,ndominguez@yahoo.es,619-32-15-39,05/07/1986,Madrid,course,Surf camp fin de semana,beginner,30/06/2026,220.00,si,no
+S3199,+34 683 484 507,nataliagonzalez@yahoo.es,+34 683 484 507,10/10/2001,Ribamontán al Mar,course,Curso de iniciación (5 días),beginner,01/07/2026,140.00,si,no
+S3119,Patricia Ramírez,patricia_ramirez@gmail.com,631522918,21/05/2003,,course,Perfeccionamiento: lectura de olas,beginner,07/07/2026,90.00,no,si
+S3404,  David  Cruz ,david_cruz@yahoo.es,690105660,17/10/1989,,course,Curso de iniciación (5 días),beginner,09/07/2026,140.00,si,no
+S3112,Daniel Cano,dcano@yahoo.es,(+34) 719 76 59 43,04/02/2002,Laredo,course,Perfeccionamiento: lectura de olas,intermediate,15/07/2026,90.00,si,no
+S3387,LUCÍA DÍAZ SUÁREZ,luciadiaz@gmail.com,698 681 258,23/08/1989,Valladolid,course,Curso de iniciación (5 días),beginner,16/07/2026,140.00,si,no
+S3392,Carmen Torres,carmen.torres99@gmail.com,+34 697 655 362,26/10/1987,Madrid,course,Curso de iniciación (5 días),intermediate,16/07/2026,140.00,no,no
+S3196,NICOLÁS GALLEGO MÁRQUEZ,nicolas.gallego@hotmail.com,616285193,15/12/1989,Valladolid,course,Perfeccionamiento: lectura de olas,beginner,20/07/2026,90.00,si,si
+S3205,Sofía Gutiérrez,sofia.gutierrez82@hotmail.com,610 640 963,08/12/1988,,course,Surf camp fin de semana,advanced,24/07/2026,220.00,si,no
+S3240,Patricia Prieto,patricia.prieto@empresa-10.es,(+34) 630 80 34 87,27/10/1987,,course,Perfeccionamiento: lectura de olas,intermediate,01/08/2026,90.00,si,si
+S3013,Hugo Díaz,hugodiaz34@gmail.com,0034796725949,04/09/1974,Bilbao,course,Curso de iniciación (5 días),advanced,02/08/2026,140.00,si,no
+S3213,Inigo Dominguez Jimenez,inigodominguez4+marea@gmail.com,,25/07/1997,Somo,course,Curso de iniciación (5 días),intermediate,03/08/2026,140.00,no,no
+S3128,Claudia Pérez,claudia.perez84@gmail.com,739-11-51-10,07/06/1990,Santander,course,Surfskate para surfistas,beginner,15/08/2026,40.00,no,si
+S3140,Leire Rodríguez,leire_rodriguez@icloud.com,0034623898228,15/12/1998,Madrid,course,Surf camp fin de semana,intermediate,18/08/2026,220.00,si,si
+S3412,MARTA MARTÍNEZ VIDAL,marta.martinez@gmail.com,668 931 064,21/01/1984,Somo,course,Surf camp fin de semana,intermediate,19/08/2026,220.00,si,si
+S3162,Tomás Márquez,tomasmarquez@gmail.com,696 209 691,15/10/1978,Bilbao,course,Surf camp fin de semana,intermediate,07/09/2026,220.00,si,no
+S3467,  Mario  Muñoz ,,+34 721 571 800,23/06/1989,Madrid,trial_request,Clase de prueba gratuita,,11/09/2026,0.00,no,no
+S3170,Alba Sanz,,+34 757 394 333,08/07/2007,Valladolid,course,Curso de iniciación (5 días),intermediate,18/09/2026,140.00,si,no
+S3328,BEATRIZ LEÓN PRIETO,beatriz.leon@outlook.com,+34 621 821 299,26/10/1988,Madrid,course,Curso de iniciación (5 días),beginner,18/09/2026,140.00,si,no
+S3051,HÉCTOR PÉREZ GARCÍA,hector.perez83@icloud.com,632 991 421,11/11/1984,,course,Perfeccionamiento: lectura de olas,advanced,22/09/2026,90.00,si,no
+S3332,  Gonzalo  Iglesias ,giglesias@outlook.com,(+34) 644 84 15 24,19/12/2006,Laredo,course,Curso de iniciación (5 días),intermediate,24/09/2026,140.00,si,no
+S3155,Ainhoa Cortés,ainhoa.cortes87@icloud.com,+34 711 886 511,16/05/1980,,course,Surfskate para surfistas,beginner,28/09/2026,40.00,si,si
+S3172,  Noelia  Méndez ,,631 830 867,03/08/1987,Santander,course,Perfeccionamiento: lectura de olas,beginner,28/09/2026,90.00,si,no
+S3287,SOFÍA LEÓN VÁZQUEZ,n/a,(+34) 667 49 46 39,22/04/1998,Bilbao,course,Curso de iniciación (5 días),intermediate,04/10/2026,140.00,no,si
+S3148,MARTÍN DELGADO ORTIZ,mdelgado@gmail.com,759 161 030,09/04/1995,Torrelavega,course,Perfeccionamiento: lectura de olas,advanced,12/10/2026,90.00,si,si
+S3331,Adrian Guerrero Fernandez,,+34 637 457 017,20/01/1979,Bilbao,course,Curso de iniciación (5 días),advanced,15/10/2026,140.00,no,no
+S3030,Rodrigo Hernández,rodrigo.hernandez81@gmail.com,691666247,23/12/1994,Laredo,course,Surf camp fin de semana,intermediate,16/10/2026,220.00,no,no
+S3513,SARA RUBIO MARÍN,sara.rubio @ gmail.com,(+34) 637 62 32 50,17/10/1980,Madrid,birthday_party,Cumpleaños surfero en la playa (10 niños),,18/10/2026,220.00,no,no
+S3086,patricia lópez,plopez+marea@gmail.com,,17/07/1981,Santander,course,Perfeccionamiento: lectura de olas,beginner,19/10/2026,90.00,no,si
+S3133,Julia Herrera,jherrera@gmail.com,+34 611 309 365,11/08/1995,Torrelavega,course,Surf camp fin de semana,advanced,20/10/2026,220.00,si,si
+S3153,Noelia Alonso,NALONSO@HOTMAIL.COM,0034753824204,19/11/1985,Madrid,course,Surf camp fin de semana,beginner,20/10/2026,220.00,no,si
+S3018,769 629 268,andreacortes82@hotmail.com,769 629 268,13/10/1997,Torrelavega,course,Curso de iniciación (5 días),advanced,22/10/2026,140.00,no,no
+S3390,LUCÍA DÍAZ SUÁREZ,,(+34) 698 68 12 58,23/08/1989,Valladolid,course,Surf camp fin de semana,beginner,28/10/2026,220.00,si,no
+S3393,Laura Rubio,,784262313,07/11/2007,Santander,course,Curso de iniciación (5 días),advanced,30/10/2026,140.00,no,no
+S3323,  Sergio  Gallego ,,0034699929082,11/03/1997,Torrelavega,course,Curso de iniciación (5 días),intermediate,31/10/2026,140.00,si,si
+S3032,Nicolás Cortés,ncortes@icloud.com,+34 681 649 778,15/07/1988,Somo,course,Perfeccionamiento: lectura de olas,intermediate,08/11/2026,90.00,si,no
+S3120,  Paula  Medina ,paulamedina @ gmail.com,692910341,23/01/2001,Torrelavega,course,Surfskate para surfistas,beginner,12/11/2026,40.00,si,si
+S3028,mario cruz,mariocruz@icloud.com,0034760924699,08/07/1987,Valladolid,course,Curso de iniciación (5 días),intermediate,13/11/2026,140.00,si,no
+S3028,mario cruz,mariocruz@icloud.com,0034760924699,08/07/1987,Valladolid,course,Curso de iniciación (5 días),intermediate,13/11/2026,140.00,si,no
+S3021,Rodrigo Gallego,rodrigogallego@icloud.com,661 005 434,24/10/1988,Torrelavega,course,Surf camp fin de semana,intermediate,15/11/2026,220.00,si,no
+S3207,MARTÍN GARRIDO LEÓN,martingarrido@gmail.com,+34 641 155 599,22/02/1980,Somo,course,Surf camp fin de semana,intermediate,16/11/2026,220.00,si,si
+S3009,Ines Fernandez Gonzalez,,655286442,18/03/1991,Santander,course,Curso de iniciación (5 días),beginner,18/11/2026,140.00,si,si
+S3123,Nicolas Herrera Martin,nicolas.herrera72@yahoo.es,0034616682645,06/02/1994,Santander,course,Surf camp fin de semana,advanced,19/11/2026,220.00,no,no
+S3178,ELENA MARÍN TORRES,ELENAMARIN31@YAHOO.ES,+34 664 631 148,12/10/1996,Valladolid,course,Perfeccionamiento: lectura de olas,beginner,21/11/2026,90.00,no,no
+S3178,ELENA MARÍN TORRES,ELENAMARIN31@YAHOO.ES,+34 664 631 148,12/10/1996,Valladolid,course,Perfeccionamiento: lectura de olas,beginner,21/11/2026,90.00,no,no
+S3085,Nerea Flores,nereaflores59@gmail.com,793689569,27/03/1976,Burgos,course,Curso de iniciación (5 días),intermediate,22/11/2026,140.00,no,no
+S3125,Víctor Gómez,,685517622,11/11/1979,Santander,course,Surf camp fin de semana,advanced,22/11/2026,220.00,si,si
+S3175,Iván Marín,ivanmarin@gmail.com,652-51-22-50,11/06/2007,Ribamontán al Mar,course,Perfeccionamiento: lectura de olas,beginner,26/11/2026,90.00,si,no
+S3056,Álvaro Castro,alvarocastro@hotmail.com,(+34) 689 54 76 92,03/06/1977,Torrelavega,course,Curso de iniciación (5 días),intermediate,30/11/2026,140.00,si,no
+S3204,Íñigo Serrano,iserrano@yahoo.es,0034688393952,06/09/1994,,course,Surf camp fin de semana,intermediate,02/12/2026,220.00,si,no
+S3526,Elena Márquez,elenamarquez19@icloud.com,(+34) 613 78 53 62,19/02/1977,Bilbao,birthday_party,Cumpleaños surfero en la playa (10 niños),,02/12/2026,220.00,si,si
+S3078,IVÁN GUTIÉRREZ GUTIÉRREZ,ivan.gutierrez@gmail.com,646-40-95-07,02/04/2002,Burgos,course,Surfskate para surfistas,beginner,04/12/2026,40.00,si,no
+S3078,IVÁN GUTIÉRREZ GUTIÉRREZ,ivan.gutierrez@gmail.com,646-40-95-07,02/04/2002,Burgos,course,Surfskate para surfistas,beginner,04/12/2026,40.00,si,no
+S3229,HÉCTOR CANO MÉNDEZ,hector.cano@empresa-11.es,0034723200613,25/01/1992,Ribamontán al Mar,course,Surfskate para surfistas,beginner,09/12/2026,40.00,no,no
+S3443,RAÚL PRIETO MOLINA,raul.prieto@gmail.com,643-00-01-21,22/03/2007,Somo,trial_request,Clase de prueba gratuita,,13/12/2026,0.00,si,no
+S3502,Irene Márquez,irene.marquez96@gmail.com,687 634 006,07/12/1979,Madrid,birthday_party,Cumpleaños surfero en la playa (10 niños),,13/12/2026,220.00,si,no

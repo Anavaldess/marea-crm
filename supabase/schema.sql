@@ -1,17 +1,17 @@
--- Bloque Boulder Club · CRM schema
+-- Marea Surf School · CRM schema
 -- Run once in the Supabase SQL Editor (or with psql). Safe to re-run: it drops and recreates everything.
 --
 -- Four kinds of table:
 --   1. The person ............ contact (+ contact_identifier: every email/phone/card we have seen for them)
 --   2. Things that happen .... interaction, consent_event
---   3. Raw sources ........... source_app, source_cafe, source_courses (untouched, every column is text)
+--   3. Raw sources ........... source_app, source_shop, source_courses (untouched, every column is text)
 --      + link table .......... contact_source_link (which source row became which person, and by which rule)
 --   4. Governance ............ match_review (pass-4 queue), contact_merge (merge trail), resolution_run, segment
 
 drop view  if exists contact_profile cascade;
 drop table if exists segment, resolution_run, contact_merge, match_review, consent_event, interaction,
                      contact_source_link, contact_identifier, contact,
-                     source_app, source_cafe, source_courses, crm_settings cascade;
+                     source_app, source_shop, source_courses, crm_settings cascade;
 
 -- ---------------------------------------------------------------------------
 -- Settings. The dataset is a snapshot, so recency is measured against a fixed
@@ -30,7 +30,7 @@ insert into crm_settings values ('as_of_date', '2026-12-15');
 -- source's own id is not unique).
 -- ---------------------------------------------------------------------------
 
--- 1) Climbing app (access control + online shop): one row per app event
+-- 1) Booking app (lessons, bonos, Surf Club, online shop): one row per app event
 create table source_app (
   raw_id          bigserial primary key,
   app_event_id    text,
@@ -39,7 +39,7 @@ create table source_app (
   email           text,
   phone           text,
   birth_date      text,   -- yyyy-mm-dd
-  event_type      text,   -- account_created | checkin | day_pass | bono10_purchase | membership_month | shop_order
+  event_type      text,   -- account_created | lesson | single_lesson | bono10_purchase | surf_club_month | shop_order
   product         text,
   event_at        text,   -- yyyy-mm-dd hh:mm
   price_eur       text,
@@ -47,8 +47,8 @@ create table source_app (
   loaded_at       timestamptz default now()
 );
 
--- 2) Café & gear counter till (TPV), loyalty card. NO EMAIL in this source.
-create table source_cafe (
+-- 2) Beach hut till (board rental, surf shop, bar), loyalty card. NO EMAIL in this source.
+create table source_shop (
   raw_id       bigserial primary key,
   ticket_id    text,
   card_number  text,
@@ -56,7 +56,7 @@ create table source_cafe (
   card_phone   text,      -- phone given when the card was issued; blank if never registered
   sold_at      text,      -- dd/mm/yyyy hh:mm
   item         text,
-  category     text,      -- coffee | food | gear | rental
+  category     text,      -- drinks | food | gear | rental
   amount_eur   text,
   loaded_at    timestamptz default now()
 );
@@ -93,7 +93,7 @@ create table contact (
   name_key        text,              -- normalised "first-name first-surname", for pass 4 comparison only
   birth_date      date,
   city            text,
-  climbing_level  text,              -- business layer: latest level declared in a course form
+  surf_level  text,              -- business layer: latest level declared in a course form
   lifecycle_stage text not null default 'prospect',  -- derived, refreshed by the resolution routine
   merged_into     bigint references contact(contact_id),  -- not null = dead identifier, points at the survivor
   created_at      timestamptz not null default now()
@@ -118,7 +118,7 @@ create unique index contact_identifier_email_unique on contact_identifier (value
 create table contact_source_link (
   link_id        bigserial primary key,
   contact_id     bigint not null references contact(contact_id),
-  source_name    text   not null check (source_name in ('app','cafe','courses')),
+  source_name    text   not null check (source_name in ('app','shop','courses')),
   source_row_id  bigint not null,            -- raw_id in the source table
   match_method   text   not null,            -- email_exact | phone_exact | card_exact | new_contact
   match_pass     int    not null,
@@ -162,12 +162,12 @@ create table interaction (
   interaction_id bigserial primary key,
   contact_id     bigint not null references contact(contact_id),
   occurred_at    timestamptz not null,
-  type           text not null,   -- checkin | day_pass | bono10_purchase | membership_month | shop_order
-                                  -- cafe_purchase | course_signup | trial_request | birthday_party | account_created
-  category       text,            -- climbing | coffee | food | gear | rental | course | party | signup
+  type           text not null,   -- lesson | single_lesson | bono10_purchase | surf_club_month | shop_order
+                                  -- shop_purchase | course_signup | trial_request | birthday_party | account_created
+  category       text,            -- surfing | drinks | food | gear | rental | course | party | signup
   detail         text,
   amount_eur     numeric,
-  channel        text not null,   -- app | cafe | web
+  channel        text not null,   -- app | shop | web
   source_name    text not null,
   source_key     text not null,   -- the source's own id (ticket, event, signup). Unique so exact duplicate rows count once
   unique (source_name, source_key)
@@ -215,18 +215,18 @@ create view contact_profile with (security_invoker = true) as
 with asof as (
   select (value)::date as d from crm_settings where key = 'as_of_date'
 ),
-visits as (
+lessons as (
   select contact_id, occurred_at
   from interaction
-  where type in ('checkin','day_pass')
+  where type in ('lesson','single_lesson')
 ),
 agg as (
   select c.contact_id,
-    (select min(occurred_at) from visits v where v.contact_id = c.contact_id)                     as first_visit,
-    (select max(occurred_at) from visits v where v.contact_id = c.contact_id)                     as last_visit,
-    (select count(*) from visits v where v.contact_id = c.contact_id)                             as visits_total,
-    (select count(*) from visits v, asof where v.contact_id = c.contact_id
-        and v.occurred_at >= asof.d - interval '90 days')                                        as visits_90d,
+    (select min(occurred_at) from lessons v where v.contact_id = c.contact_id)                     as first_lesson,
+    (select max(occurred_at) from lessons v where v.contact_id = c.contact_id)                     as last_lesson,
+    (select count(*) from lessons v where v.contact_id = c.contact_id)                             as lessons_total,
+    (select count(*) from lessons v, asof where v.contact_id = c.contact_id
+        and v.occurred_at >= asof.d - interval '90 days')                                        as lessons_90d,
     (select max(occurred_at) from interaction i where i.contact_id = c.contact_id)                as last_interaction,
     (select min(occurred_at) from interaction i where i.contact_id = c.contact_id
         and i.type not in ('account_created','trial_request'))                                     as first_purchase,
@@ -236,19 +236,19 @@ agg as (
     (select coalesce(sum(amount_eur),0) from interaction i, asof where i.contact_id = c.contact_id
         and i.occurred_at >= asof.d - interval '365 days')                                       as spend_12m,
     (select count(*) from interaction i where i.contact_id = c.contact_id and i.type = 'bono10_purchase') * 10
-      - (select count(*) from interaction i where i.contact_id = c.contact_id and i.type = 'checkin' and i.detail = 'bono10')
+      - (select count(*) from interaction i where i.contact_id = c.contact_id and i.type = 'lesson' and i.detail = 'bono10')
                                                                                                   as bono_sessions_left,
     (select count(*) from interaction i where i.contact_id = c.contact_id and i.type = 'bono10_purchase') as bono_purchases,
-    (select max(occurred_at) from interaction i where i.contact_id = c.contact_id and i.type = 'membership_month') as last_membership,
-    (select count(*) from interaction i where i.contact_id = c.contact_id and i.category in ('coffee','food')) as cafe_purchases,
+    (select max(occurred_at) from interaction i where i.contact_id = c.contact_id and i.type = 'surf_club_month') as last_membership,
+    (select count(*) from interaction i where i.contact_id = c.contact_id and i.category in ('drinks','food')) as bar_purchases,
     (select count(*) from interaction i where i.contact_id = c.contact_id and i.category = 'gear')  as gear_purchases,
     (select count(*) from interaction i where i.contact_id = c.contact_id and i.category = 'course') as courses_taken,
     (select count(*) from interaction i where i.contact_id = c.contact_id and i.amount_eur > 0)    as paid_interactions,
-    (select extract(isodow from occurred_at at time zone 'Europe/Madrid')::int from visits v where v.contact_id = c.contact_id
+    (select extract(isodow from occurred_at at time zone 'Europe/Madrid')::int from lessons v where v.contact_id = c.contact_id
        group by 1 order by count(*) desc, 1 limit 1)                                               as preferred_isodow,
     (select case when extract(hour from occurred_at at time zone 'Europe/Madrid') < 12 then 'morning'
                  when extract(hour from occurred_at at time zone 'Europe/Madrid') < 17 then 'midday' else 'evening' end
-       from visits v where v.contact_id = c.contact_id group by 1 order by count(*) desc, 1 limit 1) as preferred_time,
+       from lessons v where v.contact_id = c.contact_id group by 1 order by count(*) desc, 1 limit 1) as preferred_time,
     (select source_name from contact_source_link l where l.contact_id = c.contact_id
        order by l.link_id limit 1)                                                                 as acquired_via
   from contact c
@@ -260,20 +260,20 @@ consent as (
   from consent_event
 )
 select
-  c.contact_id, c.first_name, c.last_name, c.email_norm, c.phone_norm, c.city, c.birth_date, c.climbing_level,
-  a.first_visit, a.last_visit, a.visits_total, a.visits_90d, a.last_interaction,
-  (asof.d - a.last_visit::date)                       as days_since_last_visit,
-  (asof.d - a.first_visit::date)                      as days_since_first_visit,
+  c.contact_id, c.first_name, c.last_name, c.email_norm, c.phone_norm, c.city, c.birth_date, c.surf_level,
+  a.first_lesson, a.last_lesson, a.lessons_total, a.lessons_90d, a.last_interaction,
+  (asof.d - a.last_lesson::date)                       as days_since_last_lesson,
+  (asof.d - a.first_lesson::date)                      as days_since_first_lesson,
   round(a.spend_total, 2)                             as spend_total,
   round(a.spend_12m, 2)                               as spend_12m,
   (a.bono_purchases > 0)                              as bono_buyer,
   greatest(a.bono_sessions_left, 0)                   as bono_sessions_left,
   (a.last_membership is not null and a.last_membership >= asof.d - interval '31 days') as is_member,
-  a.cafe_purchases, a.gear_purchases, a.courses_taken, a.paid_interactions,
+  a.bar_purchases, a.gear_purchases, a.courses_taken, a.paid_interactions,
   a.preferred_isodow, a.preferred_time, a.acquired_via,
   ntile(10) over (order by a.spend_12m desc, c.contact_id) as value_decile,   -- 1 = top 10% by 12-month spend
   -- lifecycle: derived, never typed
-  -- lifecycle: derived, never typed. A customer is anyone who has paid us (climbing, café, course, party);
+  -- lifecycle: derived, never typed. A customer is anyone who has paid us (lessons, rental, bar, course, party);
   -- a prospect is someone we know (app account, trial request) who never has.
   a.first_purchase, a.last_purchase,
   (asof.d - a.last_purchase::date)                    as days_since_last_purchase,
@@ -305,7 +305,7 @@ where c.merged_into is null;
 -- ---------------------------------------------------------------------------
 alter table crm_settings        enable row level security;
 alter table source_app          enable row level security;
-alter table source_cafe         enable row level security;
+alter table source_shop         enable row level security;
 alter table source_courses      enable row level security;
 alter table contact             enable row level security;
 alter table contact_identifier  enable row level security;
@@ -322,13 +322,13 @@ alter table segment             enable row level security;
 -- ---------------------------------------------------------------------------
 insert into segment (name, purpose, definition) values
  ('Bono almost used up',
-  'Replenishment: a 10-session bono with 2 or fewer sessions left and recent activity. Remind them to renew before the last session, the easiest revenue in the CRM.',
+  'Replenishment: a 10-lesson bono with 2 or fewer lessons left and recent activity. Remind them to renew before the last session, the easiest revenue in the CRM.',
   '{"channel":"email","bonoSessionsLeftMax":2,"lastPurchaseWithinDays":30}'),
- ('First visit, no second',
-  'Onboarding (journey trigger): climbed exactly once, 14-60 days ago. The second visit is where the relationship starts. 10% control group.',
-  '{"channel":"email","climbingVisitsMax":1,"firstVisitOlderThanDays":14,"firstVisitWithinDays":60,"controlGroupPct":10}'),
+ ('First lesson, no second',
+  'Onboarding (journey trigger): took exactly one lesson, 14-60 days ago. The second lesson is where the relationship starts. 10% control group.',
+  '{"channel":"email","lessonsMax":1,"firstLessonOlderThanDays":14,"firstLessonWithinDays":60,"controlGroupPct":10}'),
  ('Top 10% by value',
-  'No discount: early access to the new problems after each reset. Costs nothing and protects margin.',
+  'No discount: first call for the dawn-patrol sessions when the forecast is good. Costs nothing and protects margin.',
   '{"channel":"email","topDecileOnly":true}'),
  ('Lapsed 3-9 months',
   'Reactivation: consented, no purchase for 90-270 days. One message, then suppress whoever ignores it.',
