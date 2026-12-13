@@ -143,12 +143,19 @@ export async function runResolution(sql: Sql): Promise<ResolutionCounts> {
     };
     const first = (k: Kind, v: string | null) => { if (!v) return null; const s = index.get(ik(k, v)); return s && s.size ? Math.min(...s) : null; };
 
+    // New contacts are minted in bulk: ids are reserved from the sequence 500 at a time and the rows
+    // are written in one insert, so a run costs a handful of round trips to the database, not one per person.
+    const idPool: number[] = [];
+    const minted: Record<string, unknown>[] = [];
     async function mint(r: Rec): Promise<number> {
+      if (!idPool.length) {
+        const ids = await tx`select nextval(pg_get_serial_sequence('contact', 'contact_id'))::bigint as id from generate_series(1, 500)`;
+        idPool.push(...ids.map((x) => Number(x.id)).sort((a, b) => a - b));
+      }
+      const contact_id = idPool.shift()!;
       const [first_name, ...rest] = (r.name ?? "").split(" ");
-      const [{ contact_id }] = await tx`
-        insert into contact (email_norm, phone_norm, first_name, last_name, name_key, birth_date, city)
-        values (${r.email}, ${r.phone}, ${first_name || null}, ${rest.join(" ") || null}, ${r.nameKey}, ${r.birth}, ${r.city})
-        returning contact_id`;
+      minted.push({ contact_id, email_norm: r.email, phone_norm: r.phone, first_name: first_name || null, last_name: rest.join(" ") || null,
+        name_key: r.nameKey, birth_date: r.birth, city: r.city });
       return contact_id;
     }
 
@@ -196,6 +203,12 @@ export async function runResolution(sql: Sql): Promise<ResolutionCounts> {
       }
       else { link(r, await mint(r), "new_contact", 5, 1.0); p5created++; p5rows++; }
     }
+
+    for (let i = 0; i < minted.length; i += 1000)
+      await tx`insert into contact (contact_id, email_norm, phone_norm, first_name, last_name, name_key, birth_date, city)
+               select contact_id, email_norm, phone_norm, first_name, last_name, name_key, birth_date::date, city
+               from jsonb_to_recordset(${tx.json(minted.slice(i, i + 1000) as never)})
+                 as x(contact_id bigint, email_norm text, phone_norm text, first_name text, last_name text, name_key text, birth_date text, city text)`;
 
     // fill gaps in golden records from later rows (names, birth date, city, phone)
     const fill = new Map<number, Partial<Record<"first_name" | "last_name" | "name_key" | "birth_date" | "city" | "phone_norm" | "email_norm", string>>>();
